@@ -5,9 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>pv-webdev | Strony i Excel dla małych firm</title>
 <meta name="description" content="Strony z zamówieniami online, raporty w Excelu i automatyzacje dla małych firm. Projekty z działającym demo.">
-<meta name="theme-color" content="#12061a">
+<!-- link previews (Messenger, WhatsApp, LinkedIn, Useme): crawlers need absolute URLs -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pv-webdev.github.io/">
 <meta property="og:title" content="pv-webdev | Strony i Excel dla małych firm">
-<meta property="og:image" content="img/pizzeria-zar.jpg">
+<meta property="og:description" content="Strony z zamówieniami online, raporty w Excelu i automatyzacje dla małych firm. Projekty z działającym demo.">
+<meta property="og:image" content="https://pv-webdev.github.io/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="pl_PL">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#12061a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%2317201a%22/%3E%3Ccircle cx=%2224%22 cy=%2224%22 r=%2210%22 fill=%22%23ff5a36%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500..800&family=Onest:wght@400..700&display=swap">
@@ -142,6 +150,35 @@ section { padding-block: 120px; }
 .terms li { display: flex; align-items: center; gap: 10px; }
 .terms i { color: var(--accent); font-size: 20px; }
 
+/* quote calculator: option cards on the left, the 3D "project" and the price on the right */
+.calc { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 28px; align-items: start; }
+.opts { display: grid; gap: 12px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.opt { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 18px; padding: 16px 24px 16px 16px; border-radius: var(--r-card); background: var(--surface); border: 1.5px solid var(--line); cursor: pointer; transition: border-color .25s, background-color .25s, transform .35s var(--ease); }
+.opt:hover { border-color: color-mix(in srgb, var(--ink) 30%, transparent); }
+.opt:active { transform: scale(.99); }
+.opt input { position: absolute; opacity: 0; pointer-events: none; }
+.opt:has(input:focus-visible) { outline: 3px solid var(--accent); outline-offset: 3px; }
+.opt:has(input:checked) { border-color: var(--c); background: color-mix(in srgb, var(--c) 11%, var(--surface)); }
+.o-ic { position: relative; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 14px; background: color-mix(in srgb, var(--c) 16%, transparent); color: var(--c); font-size: 26px; }
+.o-ic .ph-check { position: absolute; right: -6px; top: -6px; display: none; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--c); color: var(--accent-ink); font-size: 13px; }
+.opt:has(input:checked) .o-ic .ph-check { display: grid; }
+.o-txt b { display: block; font-weight: 600; font-size: 17px; line-height: 1.3; }
+.o-txt small { display: block; margin-top: 3px; color: var(--muted); font-size: 14.5px; line-height: 1.45; }
+.o-pr { color: var(--muted); font-weight: 600; font-size: 15px; white-space: nowrap; text-align: right; }
+.quote { position: sticky; top: 100px; padding: 24px 28px 28px; border-radius: var(--r-card); background: linear-gradient(160deg, #2a1236, #170a20); border: 1px solid var(--line); }
+.tower { position: relative; height: 300px; margin: -4px -8px 10px; }
+.tower canvas { display: block; width: 100%; height: 100%; }
+.tower-empty { position: absolute; inset: 0; display: grid; place-items: center; padding: 0 36px; text-align: center; color: var(--muted); pointer-events: none; }
+.q-sum { margin: 0 0 22px; }
+.q-sum dt { color: var(--muted); font-size: 14.5px; }
+.q-sum dd { margin: 2px 0 14px; white-space: nowrap; font: 700 clamp(28px, 2.6vw, 38px)/1.1 var(--display); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.q-sum dd:last-child { margin-bottom: 0; font-size: 22px; }
+.quote .btn { width: 100%; justify-content: center; }
+.q-note { margin-top: 14px; font-size: 13.5px; color: var(--muted); }
+/* one column: the project and the price stick at the top while the options scroll past */
+@media (max-width: 1060px) { .calc { grid-template-columns: minmax(0, 1fr); } .quote { order: -1; top: 76px; z-index: 3; padding: 14px 18px 18px; box-shadow: 0 24px 40px -20px rgb(0 0 0 / .8); } .tower { height: 150px; margin-bottom: 4px; } .q-note { display: none; } .q-sum { margin-bottom: 12px; } .q-sum dt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } .q-sum dd { margin: 0; font-size: 26px; } .q-sum dd:last-child { margin-top: 4px; font: 600 15px/1.3 var(--body); letter-spacing: 0; color: var(--muted); } }
+@media (max-width: 680px) { .opt { grid-template-columns: auto minmax(0, 1fr); gap: 14px; padding-right: 18px; } .o-pr { grid-column: 2; text-align: left; } .o-txt small { display: none; } .quote .btn { min-height: 48px; } }
+
 /* contact */
 .contact { padding-block: 40px 140px; }
 .contact h2 { font-size: clamp(60px, 13vw, 210px); letter-spacing: -.06em; line-height: .95; }
@@ -214,6 +251,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
       <a href="#projekty" data-i18n="nav.projects">Projekty</a>
       <a href="#proces" data-i18n="nav.process">Jak pracuję</a>
       <a href="#uslugi" data-i18n="nav.services">Usługi</a>
+      <a href="#wycena" data-i18n="nav.calc">Wycena</a>
       <a href="#kontakt" data-i18n="nav.contact">Kontakt</a>
     </nav>
     <label class="lang">
@@ -329,6 +367,22 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
     </ul>
   </section>
 
+  <section class="wrap" id="wycena" aria-labelledby="calc-title">
+    <div class="sec-head reveal"><h2 id="calc-title" data-i18n="calc.title"></h2><p data-i18n="calc.sub"></p></div>
+    <div class="calc">
+      <fieldset class="opts" data-opts></fieldset>
+      <div class="quote">
+        <div class="tower" data-tower aria-hidden="true"><p class="tower-empty" data-tower-empty data-i18n="calc.empty"></p></div>
+        <dl class="q-sum" aria-live="polite">
+          <dt data-i18n="calc.price"></dt><dd data-q-price></dd>
+          <dt data-i18n="calc.time"></dt><dd data-q-time></dd>
+        </dl>
+        <a class="btn btn-accent" data-q-cta href="#kontakt"><span data-q-cta-text></span><i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+        <p class="q-note" data-i18n="calc.note"></p>
+      </div>
+    </div>
+  </section>
+
   <section class="wrap contact" id="kontakt" aria-labelledby="ct-title" data-depth>
     <h2 id="ct-title" class="reveal"><span data-i18n="ct.title">Napisz</span><span>.</span></h2>
     <div class="contact-row reveal">
@@ -344,6 +398,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 <script src="scroll3d.js" defer></script>
 <script src="fx.js" defer></script>
 <script type="module" src="scene3d.js"></script>
+<script type="module" src="calc3d.js"></script>
 <script src="tilt.js" defer></script>
 <script src="i18n.js"></script>
 <script>
@@ -376,6 +431,51 @@ document.addEventListener("click", async e => {
   location.href = a.href;
 });
 
+/* quote calculator. shortcut: indicative ranges, edit OPTIONS when your rates change */
+const OPTIONS = {
+  site: { min: 900, max: 1800, dMin: 4, dMax: 7, icon: "ph-browser", c: "#ff9a6c" },
+  orders: { min: 800, max: 1500, dMin: 3, dMax: 6, icon: "ph-shopping-cart-simple", c: "#c77dff" },
+  excel: { min: 300, max: 900, dMin: 2, dMax: 4, icon: "ph-microsoft-excel-logo", c: "#ff6fa8" },
+  scrape: { min: 500, max: 1200, dMin: 3, dMax: 5, icon: "ph-magnifying-glass", c: "#8a5cff" },
+  langs: { min: 200, max: 400, dMin: 1, dMax: 2, icon: "ph-translate", c: "#ffd28a" },
+};
+const picked = new Set();
+const shown = { min: 0, max: 0 };
+const numFmt = () => new Intl.NumberFormat({ pl: "pl-PL", en: "en-GB", uk: "uk-UA", ru: "ru-RU" }[lang]);
+function paintCalc() {
+  $("[data-opts]").innerHTML = `<legend class="sr-only">${esc(t("calc.legend"))}</legend>` + Object.entries(OPTIONS).map(([k, o]) =>
+    `<label class="opt" style="--c:${o.c}"><input type="checkbox" value="${k}"${picked.has(k) ? " checked" : ""}>
+      <span class="o-ic" aria-hidden="true"><i class="ph ${o.icon}"></i><i class="ph ph-check"></i></span>
+      <span class="o-txt"><b>${esc(t("o." + k + ".t"))}</b><small>${esc(t("o." + k + ".p"))}</small></span>
+      <span class="o-pr">${numFmt().format(o.min)}–${numFmt().format(o.max)} ${esc(t("calc.cur"))}</span></label>`).join("");
+  quote(true);
+}
+function quote(instant) {
+  const keys = Object.keys(OPTIONS).filter(k => picked.has(k)), sum = f => keys.reduce((s, k) => s + OPTIONS[k][f], 0);
+  const min = sum("min"), max = sum("max");
+  $("[data-tower-empty]").hidden = keys.length > 0;
+  $("[data-q-time]").textContent = keys.length ? t("calc.days").replace("{a}", sum("dMin")).replace("{b}", sum("dMax")) : "—";
+  const cta = $("[data-q-cta]");
+  cta.href = CONTACT.useme || "#kontakt";
+  $("[data-q-cta-text]").textContent = t(CONTACT.useme ? "calc.cta.useme" : "calc.cta");
+  // the price counts to its new range instead of jumping
+  const from = { ...shown }, t0 = performance.now(), el = $("[data-q-price]");
+  const paint = k => {
+    shown.min = Math.round(from.min + (min - from.min) * k); shown.max = Math.round(from.max + (max - from.max) * k);
+    el.textContent = keys.length || k < 1 ? `${numFmt().format(shown.min)}–${numFmt().format(shown.max)} ${t("calc.cur")}` : "—";
+  };
+  cancelAnimationFrame(quote.raf);
+  if (instant) paint(1);
+  else (function step(now) { const k = Math.min(1, (now - t0) / 500); paint(1 - (1 - k) ** 3); if (k < 1) quote.raf = requestAnimationFrame(step); })(t0);
+  window.calcState = { keys, labels: Object.fromEntries(keys.map(k => [k, t("o." + k + ".s")])), colors: Object.fromEntries(keys.map(k => [k, OPTIONS[k].c])) };
+  dispatchEvent(new CustomEvent("calc:change", { detail: window.calcState }));
+}
+$("[data-opts]").addEventListener("change", e => {
+  if (!e.target.matches("input")) return;
+  e.target.checked ? picked.add(e.target.value) : picked.delete(e.target.value);
+  quote(false);
+});
+
 function applyLang(code) {
   lang = code;
   try { localStorage.setItem("hub-lang", code); } catch {}
@@ -389,6 +489,7 @@ function applyLang(code) {
   const icons = { useme: "ph-briefcase", upwork: "ph-briefcase", email: "ph-envelope-simple", github: "ph-github-logo" };
   $("[data-contacts]").innerHTML = Object.entries(CONTACT).filter(([, v]) => v).map(([k, v], i) =>
     `<a class="btn ${i ? "btn-line" : "btn-accent"}" href="${k === "email" ? "mailto:" + v : v}"><i class="ph ${icons[k]}" aria-hidden="true"></i>${t("c." + k)}</a>`).join("");
+  paintCalc();
 }
 $("#lang").addEventListener("change", e => applyLang(e.target.value));
 

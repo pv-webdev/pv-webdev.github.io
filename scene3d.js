@@ -21,7 +21,8 @@ function start(host) {
   host.classList.add("is-3d");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const narrow = matchMedia("(max-width: 680px)").matches;
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  const perf3d = window.perf3d;
+  renderer.setPixelRatio(perf3d.dpr());
   renderer.toneMapping = THREE.NeutralToneMapping;
 
   const scene = new THREE.Scene();
@@ -86,6 +87,9 @@ function start(host) {
   };
   addEventListener("resize", resize);
   resize();
+  const thin = () => shapes.forEach((m, i) => { if (i >= perf3d.count(COUNT)) m.removeFromParent(); }); // light mode keeps a share
+  thin();
+  perf3d.onLite(() => { renderer.setPixelRatio(1); thin(); resize(); });
 
   const pointer = new THREE.Vector2();
   addEventListener("pointermove", e => pointer.set(e.clientX / innerWidth - 0.5, e.clientY / innerHeight - 0.5), { passive: true });
