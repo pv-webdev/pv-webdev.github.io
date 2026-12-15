@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pv-webdev | Strony i automatyzacje dla małych firm</title>
+<meta name="description" content="Strony z zamówieniami online, raporty w Excelu i automatyzacje dla małych firm. Projekty z działającymi demo.">
+<meta property="og:title" content="pv-webdev | Strony i automatyzacje dla małych firm">
+<meta property="og:image" content="img/pizzeria-zar.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%2317201a%22/%3E%3Ccircle cx=%2224%22 cy=%2224%22 r=%2210%22 fill=%22%23e0472c%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<style>
+:root {
+  --bg: #f1f1ee; --surface: #f9f9f7; --ink: #17201a; --muted: #565d58; --line: #dcdcd6;
+  --accent: #d43f22; --accent-ink: #fbfaf7; --accent-soft: #f6e0da;
+  --sans: "Manrope", system-ui, sans-serif;
+  /* radius rule: buttons pill, cards and images 20px, icon tiles 12px */
+  --r-card: 20px; --ease: cubic-bezier(.16, 1, .3, 1);
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #111613; --surface: #181f1b; --ink: #ecefe9; --muted: #a3aba5; --line: #29312c;
+    --accent: #ff6a4a; --accent-ink: #141a16; --accent-soft: #3a211b; }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { margin: 0; letter-spacing: -.03em; line-height: 1.05; font-weight: 800; }
+h2 { font-size: clamp(34px, 4.2vw, 54px); }
+h3 { font-size: 26px; letter-spacing: -.02em; font-weight: 700; }
+p { margin: 0; }
+a { color: inherit; }
+img { display: block; max-width: 100%; height: auto; } /* height attrs only reserve space; never stretch */
+.wrap { width: min(1240px, 100% - 48px); margin-inline: auto; }
+.muted { color: var(--muted); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; min-height: 50px; padding: 0 24px; border-radius: 999px; border: 1.5px solid transparent; font: 700 16px/1 var(--sans); text-decoration: none; white-space: nowrap; cursor: pointer; transition: transform .25s var(--ease), background-color .2s, border-color .2s; }
+.btn:active { transform: scale(.97); }
+.btn i { font-size: 20px; }
+.btn-ink { background: var(--ink); color: var(--bg); }
+.btn-ink:hover { background: color-mix(in srgb, var(--ink) 85%, var(--accent)); }
+.btn-ghost { border-color: var(--ink); color: var(--ink); background: transparent; }
+.btn-ghost:hover { background: color-mix(in srgb, var(--ink) 8%, transparent); }
+.btn-sm { min-height: 42px; padding: 0 18px; font-size: 15px; }
+
+.top { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; gap: 32px; height: 68px; }
+.logo { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -.03em; font-size: 19px; text-decoration: none; }
+.mark { position: relative; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: var(--ink); color: var(--bg); font-size: 15px; font-weight: 800; overflow: hidden; }
+.mark::after { content: ""; position: absolute; width: 18px; height: 18px; border-radius: 50%; right: -5px; bottom: -5px; background: var(--accent); }
+.nav { display: flex; gap: 26px; margin-right: auto; }
+.nav a { text-decoration: none; font-weight: 600; color: var(--muted); font-size: 15.5px; }
+.nav a:hover { color: var(--ink); }
+.lang { display: inline-flex; align-items: center; gap: 6px; height: 42px; padding: 0 12px; border: 1.5px solid var(--line); border-radius: 999px; }
+.lang:focus-within { outline: 3px solid var(--accent); outline-offset: 2px; }
+.lang select { appearance: none; -webkit-appearance: none; border: 0; background: transparent; color: inherit; font: 700 14px/1 var(--sans); cursor: pointer; outline: none; }
+.lang option { color: #17201a; background: #f9f9f7; }
+
+/* hero */
+.hero { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 48px; align-items: center; min-height: min(calc(100dvh - 68px), 780px); padding-block: 48px; }
+.hero h1 { font-size: clamp(40px, 5vw, 68px); }
+.hero h1 em { font-style: normal; color: var(--accent); display: block; }
+.hero .sub { margin-top: 24px; font-size: 19px; color: var(--muted); max-width: 44ch; }
+.hero .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+.stack { position: relative; aspect-ratio: 1.05; }
+.stack img { position: absolute; width: 78%; border-radius: 14px; border: 1px solid var(--line); box-shadow: 0 24px 60px -20px rgb(23 32 26 / .35); transition: transform .6s var(--ease); }
+.stack img:nth-child(1) { left: 0; top: 4%; transform: rotate(-4deg); }
+.stack img:nth-child(2) { right: 0; top: 30%; transform: rotate(3deg); z-index: 1; }
+.stack img:nth-child(3) { left: 10%; bottom: 0; transform: rotate(-1deg); z-index: 2; }
+.stack:hover img:nth-child(1) { transform: rotate(-6deg) translate(-8px, -6px); }
+.stack:hover img:nth-child(2) { transform: rotate(5deg) translate(8px, -4px); }
+
+/* projects */
+section { padding-block: 112px; }
+.projects-head { max-width: 760px; margin-bottom: 52px; }
+.projects-head p { margin-top: 16px; font-size: 19px; }
+.feature { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 0; border-radius: var(--r-card); background: var(--surface); border: 1px solid var(--line); overflow: hidden; }
+.feature .shot { background: #c8321b; padding: 36px 0 0 36px; display: flex; align-items: flex-end; }
+.feature .shot img { border-radius: 12px 0 0 0; box-shadow: 0 20px 50px -20px rgb(0 0 0 / .5); }
+.pbody { display: flex; flex-direction: column; gap: 14px; padding: 40px; }
+.pbody p { color: var(--muted); }
+.ticks { display: grid; gap: 8px; margin: 6px 0 0; padding: 0; list-style: none; font-size: 15.5px; }
+.ticks li { display: grid; grid-template-columns: 22px 1fr; gap: 8px; }
+.ticks i { color: var(--accent); font-size: 19px; margin-top: 2px; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.tags span { padding: 4px 10px; border-radius: 999px; background: color-mix(in srgb, var(--ink) 7%, transparent); font-size: 13px; font-weight: 600; color: var(--muted); }
+.links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: auto; padding-top: 10px; }
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; margin-top: 20px; }
+.card { display: flex; flex-direction: column; border-radius: var(--r-card); background: var(--surface); border: 1px solid var(--line); overflow: hidden; }
+.card .shot { padding: 30px 30px 0; }
+.card .shot img { border-radius: 12px 12px 0 0; box-shadow: 0 20px 50px -24px rgb(0 0 0 / .45); }
+.card .pbody { padding: 32px; flex: 1; }
+.emerald { background: #0f7a55; } .cobalt { background: #1d4ed8; }
+
+/* services */
+.services { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 64px; border-top: 1px solid var(--line); }
+.svc { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 32px; }
+.svc i { display: grid; place-items: center; width: 50px; height: 50px; border-radius: 12px; background: var(--accent-soft); color: var(--accent); font-size: 25px; margin-bottom: 16px; }
+.svc h3 { font-size: 20px; }
+.svc p { margin-top: 8px; color: var(--muted); font-size: 16px; }
+.terms { margin-top: 30px; display: grid; gap: 14px; padding: 0; list-style: none; }
+.terms li { display: flex; gap: 12px; align-items: flex-start; font-weight: 600; }
+.terms i { color: var(--accent); font-size: 22px; flex: none; }
+
+/* contact */
+.contact { padding-block: 0 112px; }
+.band { padding: 64px; border-radius: var(--r-card); background: var(--ink); color: var(--bg); display: grid; gap: 28px; }
+.band h2 { max-width: 16ch; }
+.band p { color: color-mix(in srgb, var(--bg) 72%, transparent); max-width: 54ch; font-size: 18px; }
+.band .links { margin: 0; padding: 0; }
+.band .btn-ink { background: var(--accent); color: var(--accent-ink); }
+.band .btn-ghost { border-color: color-mix(in srgb, var(--bg) 60%, transparent); color: var(--bg); }
+footer { padding: 28px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14.5px; }
+footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+  .reveal.in { opacity: 1; transform: none; }
+  .hero-copy > * { animation: rise .9s var(--ease) both; }
+  .hero-copy > :nth-child(2) { animation-delay: .08s; } .hero-copy > :nth-child(3) { animation-delay: .16s; }
+  .stack img { animation: drop 1s var(--ease) both; }
+  .stack img:nth-child(2) { animation-delay: .12s; } .stack img:nth-child(3) { animation-delay: .24s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(20px); } }
+  @keyframes drop { from { opacity: 0; translate: 0 30px; } }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+@media (max-width: 980px) {
+  .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-block: 48px 24px; }
+  .stack { max-width: 560px; width: 100%; margin-inline: auto; }
+  .feature, .pair, .services { grid-template-columns: minmax(0, 1fr); }
+  .feature .shot { padding: 28px 0 0 28px; }
+}
+@media (max-width: 640px) {
+  .wrap { width: min(1240px, 100% - 32px); }
+  .nav { display: none; }
+  .top .wrap { justify-content: space-between; }
+  section { padding-block: 80px; }
+  .hero .actions .btn { flex: 1; justify-content: center; }
+  .pbody, .card .pbody { padding: 24px; }
+  .svc { grid-template-columns: minmax(0, 1fr); }
+  .band { padding: 36px 24px; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#"><span class="mark" aria-hidden="true">pv</span>pv-webdev</a>
+    <nav class="nav">
+      <a href="#projekty" data-i18n="nav.projects">Projekty</a>
+      <a href="#uslugi" data-i18n="nav.services">Usługi</a>
+      <a href="#kontakt" data-i18n="nav.contact">Kontakt</a>
+    </nav>
+    <label class="lang">
+      <i class="ph ph-globe" aria-hidden="true"></i>
+      <span class="sr-only" data-i18n="lang.label">Język</span>
+      <select id="lang"><option value="pl" lang="pl">PL</option><option value="en" lang="en">EN</option><option value="uk" lang="uk">UA</option><option value="ru" lang="ru">RU</option></select>
+    </label>
+  </div>
+</header>
+
+<main>
+  <section class="wrap hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <h1 id="hero-title" data-i18n-html="hero.title"></h1>
+      <p class="sub" data-i18n="hero.sub"></p>
+      <div class="actions">
+        <a class="btn btn-ink" href="#projekty"><span data-i18n="hero.projects"></span><i class="ph ph-arrow-down" aria-hidden="true"></i></a>
+        <a class="btn btn-ghost" href="#kontakt" data-i18n="hero.contact"></a>
+      </div>
+    </div>
+    <div class="stack" aria-hidden="true">
+      <img src="img/monitor-cen.jpg" alt="" width="1200" height="750">
+      <img src="img/excel-raport.jpg" alt="" width="1200" height="750">
+      <img src="img/pizzeria-zar.jpg" alt="" width="1200" height="750" fetchpriority="high">
+    </div>
+  </section>
+
+  <section class="wrap" id="projekty" aria-labelledby="proj-title">
+    <div class="projects-head reveal">
+      <h2 id="proj-title" data-i18n="proj.title"></h2>
+      <p class="muted" data-i18n="proj.sub"></p>
+    </div>
+
+    <article class="feature reveal">
+      <div class="shot"><img src="img/pizzeria-zar.jpg" data-i18n-attr="alt:p1.alt" alt="" width="1200" height="750" loading="lazy"></div>
+      <div class="pbody">
+        <h3 data-i18n="p1.title"></h3>
+        <p data-i18n="p1.desc"></p>
+        <ul class="ticks">
+          <li><i class="ph ph-check" aria-hidden="true"></i><span data-i18n="p1.f1"></span></li>
+          <li><i class="ph ph-check" aria-hidden="true"></i><span data-i18n="p1.f2"></span></li>
+          <li><i class="ph ph-check" aria-hidden="true"></i><span data-i18n="p1.f3"></span></li>
+        </ul>
+        <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>PL · EN · UA · RU</span></div>
+        <div class="links">
+          <a class="btn btn-ink btn-sm" data-href="demo:pizzeria-zar"><span data-i18n="demo"></span><i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+          <a class="btn btn-ghost btn-sm" data-href="code:pizzeria-zar"><i class="ph ph-github-logo" aria-hidden="true"></i><span data-i18n="code"></span></a>
+        </div>
+      </div>
+    </article>
+
+    <div class="pair">
+      <article class="card reveal">
+        <div class="shot emerald"><img src="img/excel-raport.jpg" data-i18n-attr="alt:p2.alt" alt="" width="1200" height="750" loading="lazy"></div>
+        <div class="pbody">
+          <h3 data-i18n="p2.title"></h3>
+          <p data-i18n="p2.desc"></p>
+          <ul class="ticks">
+            <li><i class="ph ph-check" aria-hidden="true"></i><span data-i18n="p2.f1"></span></li>
+            <li><i class="ph ph-check" aria-hidden="true"></i><span data-i18n="p2.f2"></span></li>
+          </ul>
+          <div class="tags"><span>JavaScript</span><span>ExcelJS</span><span>Excel</span></div>
+          <div class="links">
+            <a class="btn btn-ink btn-sm" data-href="demo:excel-raport"><span data-i18n="demo"></span><i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+            <a class="btn btn-ghost btn-sm" data-href="code:excel-raport"><i class="ph ph-github-logo" aria-hidden="true"></i><span data-i18n="code"></span></a>
+          </div>
+        </div>
+      </article>
+      <article class="card reveal">
+        <div class="shot cobalt"><img src="img/monitor-cen.jpg" data-i18n-attr="alt:p3.alt" alt="" width="1200" height="750" loading="lazy"></div>
+        <div class="pbody">
+          <h3 data-i18n="p3.title"></h3>
+          <p data-i18n="p3.desc"></p>
+          <ul class="ticks">
+            <li><i class="ph ph-check" aria-hidden="true"></i><span data-i18n="p3.f1"></span></li>
+            <li><i class="ph ph-check" aria-hidden="true"></i><span data-i18n="p3.f2"></span></li>
+          </ul>
+          <div class="tags"><span>Python</span><span>BeautifulSoup</span><span>SQLite</span><span>openpyxl</span></div>
+          <div class="links">
+            <a class="btn btn-ink btn-sm" data-href="demo:monitor-cen"><span data-i18n="demo"></span><i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+            <a class="btn btn-ghost btn-sm" data-href="code:monitor-cen"><i class="ph ph-github-logo" aria-hidden="true"></i><span data-i18n="code"></span></a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap services" id="uslugi" aria-labelledby="svc-title">
+    <div class="reveal">
+      <h2 id="svc-title" data-i18n="svc.title"></h2>
+      <ul class="terms">
+        <li><i class="ph ph-receipt" aria-hidden="true"></i><span data-i18n="t1"></span></li>
+        <li><i class="ph ph-key" aria-hidden="true"></i><span data-i18n="t2"></span></li>
+        <li><i class="ph ph-chats-circle" aria-hidden="true"></i><span data-i18n="t3"></span></li>
+      </ul>
+    </div>
+    <div class="svc reveal">
+      <div><i class="ph ph-browser" aria-hidden="true"></i><h3 data-i18n="s1.t"></h3><p data-i18n="s1.p"></p></div>
+      <div><i class="ph ph-shopping-cart-simple" aria-hidden="true"></i><h3 data-i18n="s2.t"></h3><p data-i18n="s2.p"></p></div>
+      <div><i class="ph ph-microsoft-excel-logo" aria-hidden="true"></i><h3 data-i18n="s3.t"></h3><p data-i18n="s3.p"></p></div>
+      <div><i class="ph ph-magnifying-glass" aria-hidden="true"></i><h3 data-i18n="s4.t"></h3><p data-i18n="s4.p"></p></div>
+    </div>
+  </section>
+
+  <section class="wrap contact" id="kontakt" aria-labelledby="ct-title">
+    <div class="band reveal">
+      <h2 id="ct-title" data-i18n="ct.title"></h2>
+      <p data-i18n="ct.p"></p>
+      <div class="links" data-contacts></div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap"><span>© 2026 pv-webdev</span><span data-i18n="footer"></span></div></footer>
+
+<script>
+// Contact links: fill in when the profiles are ready. Empty ones are not shown.
+const CONTACT = { useme: "", upwork: "", email: "", github: "https://github.com/pv-webdev" };
+const USER = "pv-webdev";
+
+const I18N = {
+  pl: {
+    "meta.title": "pv-webdev | Strony i automatyzacje dla małych firm", "lang.label": "Język",
+    "nav.projects": "Projekty", "nav.services": "Usługi", "nav.contact": "Kontakt",
+    "hero.title": "Strony i Excel <em>dla małych firm</em>",
+    "hero.sub": "Strony, które przyjmują zamówienia, i narzędzia, które zabierają z Twojego dnia godziny pracy w Excelu.",
+    "hero.projects": "Zobacz projekty", "hero.contact": "Napisz do mnie",
+    "proj.title": "Projekty z działającym demo",
+    "proj.sub": "Każdy można otworzyć i przetestować. Kod jest na GitHubie, razem z testami.",
+    "p1.title": "Pizzeria z zamówieniami online", "p1.alt": "Strona pizzerii Żar",
+    "p1.desc": "Strona lokalu, przez którą klient sam składa zamówienie. Bez aplikacji i bez prowizji dla pośrednika.",
+    "p1.f1": "Menu z filtrami i koszyk zapamiętywany między wizytami",
+    "p1.f2": "Odbiór albo dowóz, godziny liczone według grafiku otwarcia",
+    "p1.f3": "Zamówienie trafia na WhatsApp lokalu. Strona w 4 językach",
+    "p2.title": "Raport sprzedaży z pliku CSV", "p2.alt": "Narzędzie CSV do Excel z raportem sprzedaży",
+    "p2.desc": "Eksport zamówień z Allegro albo sklepu zamienia się w raport w Excelu w kilka sekund.",
+    "p2.f1": "Naprawia daty, kwoty, duplikaty i anulowane zamówienia",
+    "p2.f2": "Excel z formułami, które same się przeliczają",
+    "p3.title": "Codzienny monitoring cen", "p3.alt": "Monitor cen z wykresem i raportem",
+    "p3.desc": "Skrypt sprawdza ceny konkurencji co rano i zapisuje historię w bazie.",
+    "p3.f1": "Raport w Excelu: obniżki, podwyżki, minimum z 30 dni",
+    "p3.f2": "Grzeczny scraping: robots.txt, przerwy, ponawianie",
+    "demo": "Zobacz demo", "code": "Kod",
+    "svc.title": "W czym mogę pomóc",
+    "t1": "Płatność przez Useme, z fakturą", "t2": "Kod i pliki zostają u Ciebie", "t3": "Rozmawiam po polsku, angielsku i rosyjsku",
+    "s1.t": "Strony i landing page", "s1.p": "Szybkie, czytelne na telefonie, z formularzem albo WhatsAppem.",
+    "s2.t": "Zamówienia i rezerwacje", "s2.p": "Koszyk, terminy, godziny otwarcia i powiadomienia dla obsługi.",
+    "s3.t": "Excel i Google Sheets", "s3.p": "Raporty, zestawienia i porządki w danych, które dziś robisz ręcznie.",
+    "s4.t": "Zbieranie danych", "s4.p": "Ceny, oferty i katalogi z sieci, zapisane w arkuszu albo bazie.",
+    "ct.title": "Masz pomysł albo plik, który zjada Ci czas?",
+    "ct.p": "Opisz, co chcesz uzyskać. Odpowiem z propozycją rozwiązania i wyceną.",
+    "c.useme": "Useme", "c.upwork": "Upwork", "c.email": "E-mail", "c.github": "GitHub",
+    "footer": "Projekty demonstracyjne, dane w nich są fikcyjne.",
+  },
+  en: {
+    "meta.title": "pv-webdev | Websites and automation for small businesses", "lang.label": "Language",
+    "nav.projects": "Projects", "nav.services": "Services", "nav.contact": "Contact",
+    "hero.title": "Websites & Excel <em>for small business</em>",
+    "hero.sub": "Websites that take orders, and tools that take hours of Excel work out of your day.",
+    "hero.projects": "See the projects", "hero.contact": "Get in touch",
+    "proj.title": "Projects with a working demo",
+    "proj.sub": "Each one can be opened and tried. The code is on GitHub, tests included.",
+    "p1.title": "Pizzeria with online ordering", "p1.alt": "Żar pizzeria website",
+    "p1.desc": "A restaurant site where customers place the order themselves. No app and no middleman commission.",
+    "p1.f1": "Filterable menu and a cart that survives a page reload",
+    "p1.f2": "Pickup or delivery, time slots based on opening hours",
+    "p1.f3": "The order lands in the restaurant's WhatsApp. Site in 4 languages",
+    "p2.title": "Sales report from a CSV file", "p2.alt": "CSV to Excel sales report tool",
+    "p2.desc": "An order export from Allegro or a shop becomes an Excel report in seconds.",
+    "p2.f1": "Fixes dates, amounts, duplicates and cancelled orders",
+    "p2.f2": "Excel with formulas that recalculate on their own",
+    "p3.title": "Daily price monitoring", "p3.alt": "Price monitor with chart and report",
+    "p3.desc": "A script checks competitor prices every morning and keeps the history in a database.",
+    "p3.f1": "Excel report: drops, rises and 30-day lows",
+    "p3.f2": "Polite scraping: robots.txt, pauses, retries",
+    "demo": "View demo", "code": "Code",
+    "svc.title": "What I can help with",
+    "t1": "Paid through Useme, with an invoice", "t2": "You keep the code and the files", "t3": "I speak Polish, English and Russian",
+    "s1.t": "Websites and landing pages", "s1.p": "Fast, easy to read on a phone, with a form or WhatsApp.",
+    "s2.t": "Orders and bookings", "s2.p": "Cart, time slots, opening hours and notifications for your staff.",
+    "s3.t": "Excel and Google Sheets", "s3.p": "Reports, summaries and data clean-ups you now do by hand.",
+    "s4.t": "Data collection", "s4.p": "Prices, listings and catalogues from the web, saved to a sheet or database.",
+    "ct.title": "Got an idea, or a file that eats your time?",
+    "ct.p": "Tell me what you want to get done. I'll reply with a proposed solution and a quote.",
+    "c.useme": "Useme", "c.upwork": "Upwork", "c.email": "E-mail", "c.github": "GitHub",
+    "footer": "Demo projects, the data in them is fictional.",
+  },
+  uk: {
+    "meta.title": "pv-webdev | Сайти та автоматизація для малого бізнесу", "lang.label": "Мова",
+    "nav.projects": "Проєкти", "nav.services": "Послуги", "nav.contact": "Контакти",
+    "hero.title": "Сайти та Excel <em>для малого бізнесу</em>",
+    "hero.sub": "Сайти, що приймають замовлення, та інструменти, що звільняють години роботи в Excel.",
+    "hero.projects": "Переглянути проєкти", "hero.contact": "Написати мені",
+    "proj.title": "Проєкти з робочим демо",
+    "proj.sub": "Кожен можна відкрити й випробувати. Код на GitHub, разом із тестами.",
+    "p1.title": "Піцерія з онлайн-замовленнями", "p1.alt": "Сайт піцерії Żar",
+    "p1.desc": "Сайт закладу, де клієнт сам оформлює замовлення. Без застосунку й без комісії посередника.",
+    "p1.f1": "Меню з фільтрами та кошик, що зберігається між візитами",
+    "p1.f2": "Самовивіз або доставка, час за графіком роботи",
+    "p1.f3": "Замовлення приходить у WhatsApp закладу. Сайт 4 мовами",
+    "p2.title": "Звіт про продажі з файлу CSV", "p2.alt": "Інструмент CSV в Excel зі звітом про продажі",
+    "p2.desc": "Вивантаження замовлень з Allegro чи магазину за секунди стає звітом в Excel.",
+    "p2.f1": "Виправляє дати, суми, дублікати й скасовані замовлення",
+    "p2.f2": "Excel із формулами, що перераховуються самі",
+    "p3.title": "Щоденний моніторинг цін", "p3.alt": "Моніторинг цін із графіком і звітом",
+    "p3.desc": "Скрипт щоранку перевіряє ціни конкурентів і зберігає історію в базі.",
+    "p3.f1": "Звіт в Excel: знижки, подорожчання, мінімум за 30 днів",
+    "p3.f2": "Делікатний скрейпінг: robots.txt, паузи, повтори",
+    "demo": "Переглянути демо", "code": "Код",
+    "svc.title": "З чим можу допомогти",
+    "t1": "Оплата через Useme, з рахунком-фактурою", "t2": "Код і файли залишаються у вас", "t3": "Спілкуюся польською, англійською та російською",
+    "s1.t": "Сайти та лендинги", "s1.p": "Швидкі, зручні на телефоні, з формою або WhatsApp.",
+    "s2.t": "Замовлення та бронювання", "s2.p": "Кошик, час, графік роботи та сповіщення для персоналу.",
+    "s3.t": "Excel і Google Sheets", "s3.p": "Звіти, зведення й наведення ладу в даних, які зараз ви робите вручну.",
+    "s4.t": "Збір даних", "s4.p": "Ціни, пропозиції та каталоги з інтернету, збережені в таблиці чи базі.",
+    "ct.title": "Маєте ідею чи файл, що забирає ваш час?",
+    "ct.p": "Опишіть, чого хочете досягти. Відповім із пропозицією рішення та ціною.",
+    "c.useme": "Useme", "c.upwork": "Upwork", "c.email": "E-mail", "c.github": "GitHub",
+    "footer": "Демонстраційні проєкти, дані в них вигадані.",
+  },
+  ru: {
+    "meta.title": "pv-webdev | Сайты и автоматизация для малого бизнеса", "lang.label": "Язык",
+    "nav.projects": "Проекты", "nav.services": "Услуги", "nav.contact": "Контакты",
+    "hero.title": "Сайты и Excel <em>для малого бизнеса</em>",
+    "hero.sub": "Сайты, которые принимают заказы, и инструменты, которые освобождают часы работы в Excel.",
+    "hero.projects": "Смотреть проекты", "hero.contact": "Написать мне",
+    "proj.title": "Проекты с рабочим демо",
+    "proj.sub": "Каждый можно открыть и попробовать. Код на GitHub, вместе с тестами.",
+    "p1.title": "Пиццерия с онлайн-заказами", "p1.alt": "Сайт пиццерии Żar",
+    "p1.desc": "Сайт заведения, где клиент сам оформляет заказ. Без приложения и без комиссии посредника.",
+    "p1.f1": "Меню с фильтрами и корзина, которая сохраняется между визитами",
+    "p1.f2": "Самовывоз или доставка, время по графику работы",
+    "p1.f3": "Заказ приходит в WhatsApp заведения. Сайт на 4 языках",
+    "p2.title": "Отчёт о продажах из файла CSV", "p2.alt": "Инструмент CSV в Excel с отчётом о продажах",
+    "p2.desc": "Выгрузка заказов из Allegro или магазина за секунды превращается в отчёт в Excel.",
+    "p2.f1": "Исправляет даты, суммы, дубликаты и отменённые заказы",
+    "p2.f2": "Excel с формулами, которые пересчитываются сами",
+    "p3.title": "Ежедневный мониторинг цен", "p3.alt": "Мониторинг цен с графиком и отчётом",
+    "p3.desc": "Скрипт каждое утро проверяет цены конкурентов и хранит историю в базе.",
+    "p3.f1": "Отчёт в Excel: скидки, подорожания, минимум за 30 дней",
+    "p3.f2": "Аккуратный скрейпинг: robots.txt, паузы, повторы",
+    "demo": "Смотреть демо", "code": "Код",
+    "svc.title": "С чем могу помочь",
+    "t1": "Оплата через Useme, со счётом-фактурой", "t2": "Код и файлы остаются у вас", "t3": "Общаюсь на польском, английском и русском",
+    "s1.t": "Сайты и лендинги", "s1.p": "Быстрые, удобные на телефоне, с формой или WhatsApp.",
+    "s2.t": "Заказы и бронирование", "s2.p": "Корзина, время, график работы и уведомления для персонала.",
+    "s3.t": "Excel и Google Sheets", "s3.p": "Отчёты, сводки и порядок в данных, которые сейчас вы делаете вручную.",
+    "s4.t": "Сбор данных", "s4.p": "Цены, предложения и каталоги из интернета, сохранённые в таблице или базе.",
+    "ct.title": "Есть идея или файл, который съедает ваше время?",
+    "ct.p": "Опишите, чего хотите добиться. Отвечу с предложением решения и ценой.",
+    "c.useme": "Useme", "c.upwork": "Upwork", "c.email": "E-mail", "c.github": "GitHub",
+    "footer": "Демонстрационные проекты, данные в них вымышлены.",
+  },
+};
+
+const $$ = s => [...document.querySelectorAll(s)];
+const LANGS = Object.keys(I18N);
+let lang = (() => {
+  try { const s = localStorage.getItem("hub-lang"); if (LANGS.includes(s)) return s; } catch {}
+  for (const l of navigator.languages || []) { const c = l.slice(0, 2).toLowerCase(); if (LANGS.includes(c)) return c; }
+  return "pl";
+})();
+const t = k => I18N[lang][k] ?? I18N.pl[k] ?? k;
+
+// project links: demo on GitHub Pages, code on GitHub
+$$("[data-href]").forEach(a => {
+  const [kind, repo] = a.dataset.href.split(":");
+  a.href = kind === "demo" ? `https://${USER}.github.io/${repo}/` : `https://github.com/${USER}/${repo}`;
+});
+
+function renderContacts() {
+  const icons = { useme: "ph-briefcase", upwork: "ph-briefcase", email: "ph-envelope-simple", github: "ph-github-logo" };
+  document.querySelector("[data-contacts]").innerHTML = Object.entries(CONTACT).filter(([, v]) => v).map(([k, v], i) =>
+    `<a class="btn ${i ? "btn-ghost" : "btn-ink"}" href="${k === "email" ? "mailto:" + v : v}"><i class="ph ${icons[k]}" aria-hidden="true"></i>${t("c." + k)}</a>`).join("");
+}
+function applyLang(code) {
+  lang = code;
+  try { localStorage.setItem("hub-lang", code); } catch {}
+  document.documentElement.lang = code;
+  document.title = t("meta.title");
+  document.querySelector("#lang").value = code;
+  $$("[data-i18n]").forEach(el => (el.textContent = t(el.dataset.i18n)));
+  $$("[data-i18n-html]").forEach(el => (el.innerHTML = t(el.dataset.i18nHtml)));
+  $$("[data-i18n-attr]").forEach(el => el.dataset.i18nAttr.split(",").forEach(p => { const [a, k] = p.split(":"); el.setAttribute(a, t(k)); }));
+  renderContacts();
+}
+document.querySelector("#lang").addEventListener("change", e => applyLang(e.target.value));
+
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
+$$(".reveal").forEach(el => io.observe(el));
+applyLang(lang);
+</script>
+</body>
+</html>
