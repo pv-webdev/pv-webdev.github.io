@@ -12,6 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500..800&family=Onest:wght@400..700&display=swap">
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.css">
 <style>
 /* One deep theme: plum night, peach accent, orchid glow. */
 :root {
@@ -73,7 +74,7 @@ img { display: block; max-width: 100%; height: auto; }
 .hero .sub { margin-top: 8px; font-size: 20px; line-height: 1.55; color: var(--muted); max-width: 42ch; }
 .hero .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 40px; }
 .shots { position: relative; aspect-ratio: 1.3; perspective: 1400px; margin-top: -70px; }
-.shots .scene3d { position: absolute; inset: -12% -14% -10% -10%; width: 124%; height: 122%; }
+.scene3d { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
 .shots.is-3d .layer { display: none; }
 [data-tilt] { transition: transform .5s var(--ease); will-change: transform; }
 .shots .layer { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateY(calc(var(--mx, 0) * 7deg)) rotateX(calc(var(--my, 0) * -6deg)); transition: transform .8s var(--ease); }
@@ -238,7 +239,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 
   <div class="ticker" aria-hidden="true"><div class="ticker-track" data-ticker></div></div>
 
-  <div class="wrap facts">
+  <div class="wrap facts" data-depth>
     <div class="fact reveal"><strong>3<span>.</span></strong><p data-i18n="f1"></p></div>
     <div class="fact reveal"><strong>4<span>.</span></strong><p data-i18n="f2"></p></div>
     <div class="fact reveal"><strong>0<span> zł</span></strong><p data-i18n="f3"></p></div>
@@ -295,7 +296,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
     </div>
   </section>
 
-  <section class="wrap" id="proces" aria-labelledby="proc-title">
+  <section class="wrap" id="proces" aria-labelledby="proc-title" data-depth>
     <div class="sec-head reveal"><h2 id="proc-title" data-i18n="proc.title"></h2></div>
     <ol class="steps">
       <li class="reveal" data-tilt="8"><i class="ph ph-chats-circle" aria-hidden="true"></i><h3 data-i18n="s.1.t"></h3><p data-i18n="s.1.p"></p></li>
@@ -305,7 +306,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
     </ol>
   </section>
 
-  <section class="wrap" id="uslugi" aria-labelledby="svc-title">
+  <section class="wrap" id="uslugi" aria-labelledby="svc-title" data-depth>
     <div class="sec-head reveal"><h2 id="svc-title" data-i18n="svc.title"></h2></div>
     <div class="bento">
       <div class="cell big reveal" data-tilt="5"><i class="ph ph-shopping-cart-simple" aria-hidden="true"></i><h3 data-i18n="v1.t"></h3><p data-i18n="v1.p"></p></div>
@@ -320,7 +321,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
     </ul>
   </section>
 
-  <section class="wrap contact" id="kontakt" aria-labelledby="ct-title">
+  <section class="wrap contact" id="kontakt" aria-labelledby="ct-title" data-depth>
     <h2 id="ct-title" class="reveal"><span data-i18n="ct.title">Napisz</span><span>.</span></h2>
     <div class="contact-row reveal">
       <p data-i18n="ct.p"></p>
@@ -331,6 +332,8 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 <footer><div class="wrap"><span>© 2026 pv-webdev</span><span data-i18n="footer"></span></div></footer>
 
 <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/" } }</script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js"></script>
+<script src="scroll3d.js" defer></script>
 <script type="module" src="scene3d.js"></script>
 <script src="tilt.js" defer></script>
 <script src="i18n.js"></script>
