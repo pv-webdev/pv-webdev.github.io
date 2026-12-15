@@ -97,10 +97,55 @@ function start(host) {
     return camera.position.clone().addScaledVector(ray, -camera.position.z / ray.z);
   };
 
+  // portal: the chosen panel flies onto the camera and fills the screen, then the project page opens
+  const REPOS = ["monitor-cen", "excel-raport", "pizzeria-zar"];
+  let portal = null;
+  const ndcOf = v => v.clone().project(camera);
+  window.hubPortal = (repo, fromEl) => new Promise(resolve => {
+    const g = panels[REPOS.indexOf(repo)];
+    if (!g || portal) return resolve();
+    scene.attach(g); // keep where it is on screen, leave the group
+    canvas.style.zIndex = "60"; // fly over the page, not behind the project cards
+    const n = ndcOf(g.getWorldPosition(new THREE.Vector3()));
+    if (fromEl && (Math.abs(n.x) > 1.1 || Math.abs(n.y) > 1.1)) {
+      // the hero is far above: start the panel at the clicked button instead
+      const r = fromEl.getBoundingClientRect();
+      g.position.copy(onPlane(r.left + r.width / 2, r.top + r.height / 2));
+      g.scale.setScalar(0.25);
+      g.quaternion.copy(camera.quaternion);
+    }
+    portal = { g, p0: g.position.clone(), q0: g.quaternion.clone(), s0: g.scale.x, t: 0, resolve };
+  });
+  // back button from a project (page restored from cache): put the panel back
+  addEventListener("pageshow", e => {
+    if (!e.persisted || !portal) return;
+    panelsGroup.add(portal.g);
+    portal.g.scale.setScalar(1);
+    canvas.style.zIndex = "";
+    portal = null;
+  });
+  // the hero panels themselves are clickable
+  const picker = new THREE.Raycaster(), pickNdc = new THREE.Vector2(9, 9);
+  const faces = panels.map(g => g.children[1]);
+  const panelAt = (x, y) => {
+    pickNdc.set((x / innerWidth) * 2 - 1, -(y / innerHeight) * 2 + 1);
+    picker.setFromCamera(pickNdc, camera);
+    const hit = picker.intersectObjects(faces, false)[0];
+    return hit ? faces.indexOf(hit.object) : -1;
+  };
+  host.addEventListener("pointermove", e => { host.style.cursor = panelAt(e.clientX, e.clientY) >= 0 ? "pointer" : ""; });
+  host.addEventListener("click", async e => {
+    const i = panelAt(e.clientX, e.clientY);
+    if (i < 0) return;
+    await window.hubPortal(REPOS[i]);
+    location.href = `${REPOS[i]}/`;
+  });
+
   const pace = reduce ? 0.6 : 1; // calmer, not frozen, with reduced motion
   let t = 0, last = performance.now(), tilt = 0;
   renderer.setAnimationLoop(now => {
-    t += Math.min(0.05, (now - last) / 1000) * pace;
+    const dtReal = (now - last) / 1000;
+    t += Math.min(0.05, dtReal) * pace;
     last = now;
     const s = window.scroll3d || { y: scrollY, velocity: 0 };
     const k = worldPerPx();
@@ -121,10 +166,23 @@ function start(host) {
     panelsGroup.rotation.y += (pointer.x * 0.5 + hp * 0.9 - panelsGroup.rotation.y) * 0.06;
     panelsGroup.rotation.x += (pointer.y * 0.3 + hp * 0.35 - panelsGroup.rotation.x) * 0.06;
     for (const g of panels) {
+      if (portal && g === portal.g) continue;
       const { base, out, rot, phase } = g.userData;
       g.position.lerpVectors(base, out, hp);
       g.position.y += Math.sin(t * 0.7 + phase) * 0.12;
       g.rotation.set(rot.x + hp * 0.5, rot.y + hp * (phase - 2) * 0.3, rot.z);
+    }
+
+    if (portal) {
+      portal.t = Math.min(1, portal.t + Math.min(0.05, dtReal) / 0.85);
+      const e = portal.t < 0.5 ? 4 * portal.t ** 3 : 1 - (-2 * portal.t + 2) ** 3 / 2;
+      const dist = 3;
+      const target = camera.position.clone().add(new THREE.Vector3(0, 0, -dist).applyQuaternion(camera.quaternion));
+      const fill = (2 * dist * Math.tan(THREE.MathUtils.degToRad(FOV / 2))) / H * 1.04; // panel height = screen height
+      portal.g.position.lerpVectors(portal.p0, target, e);
+      portal.g.quaternion.slerpQuaternions(portal.q0, camera.quaternion, e);
+      portal.g.scale.setScalar(THREE.MathUtils.lerp(portal.s0, fill * Math.max(1, camera.aspect / 1.6), e));
+      if (portal.t === 1 && portal.resolve) { portal.resolve(); portal.resolve = null; }
     }
 
     // shapes: placed along the page height, drifting and spinning
