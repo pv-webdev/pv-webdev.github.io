@@ -88,11 +88,11 @@ function start(host) {
   resize();
 
   const pointer = new THREE.Vector2();
-  if (!reduce) addEventListener("pointermove", e => pointer.set(e.clientX / innerWidth - 0.5, e.clientY / innerHeight - 0.5), { passive: true });
+  addEventListener("pointermove", e => pointer.set(e.clientX / innerWidth - 0.5, e.clientY / innerHeight - 0.5), { passive: true });
 
   const t0 = performance.now();
   const frame = () => {
-    const t = (performance.now() - t0) / 1000;
+    const t = ((performance.now() - t0) / 1000) * (reduce ? 0.6 : 1); // calmer, not frozen, with reduced motion
     for (const o of [...panels, ...orbs]) {
       const { base, phase } = o.userData;
       o.position.y = base.y + Math.sin(t * 0.7 + phase) * 0.12;
@@ -102,10 +102,5 @@ function start(host) {
     world.rotation.x += (pointer.y * 0.3 - world.rotation.x) * 0.05;
     renderer.render(scene, camera);
   };
-  if (reduce) {
-    THREE.DefaultLoadingManager.onLoad = () => renderer.render(scene, camera);
-    renderer.render(scene, camera);
-    return;
-  }
   new IntersectionObserver(([e]) => renderer.setAnimationLoop(e.isIntersecting ? frame : null)).observe(host);
 }
