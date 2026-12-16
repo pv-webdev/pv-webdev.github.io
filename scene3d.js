@@ -167,14 +167,14 @@ function start(host) {
     const c = onPlane(r.left + r.width / 2, r.top + r.height / 2), l = onPlane(r.left, r.top + r.height / 2);
     panelsGroup.position.copy(c);
     panelsGroup.scale.setScalar(((c.x - l.x) * 2) / PANELS_W);
-    panelsGroup.rotation.y += (pointer.x * 0.5 + hp * 0.9 - panelsGroup.rotation.y) * 0.06;
-    panelsGroup.rotation.x += (pointer.y * 0.3 + hp * 0.35 - panelsGroup.rotation.x) * 0.06;
+    panelsGroup.rotation.y += (pointer.x * 0.5 + hp * 0.4 - panelsGroup.rotation.y) * 0.06; // small turns: the faces stay towards the camera
+    panelsGroup.rotation.x += (pointer.y * 0.3 + hp * 0.2 - panelsGroup.rotation.x) * 0.06;
     for (const g of panels) {
       if (portal && g === portal.g) continue;
       const { base, out, rot, phase } = g.userData;
       g.position.lerpVectors(base, out, hp);
       g.position.y += Math.sin(t * 0.7 + phase) * 0.12;
-      g.rotation.set(rot.x + hp * 0.5, rot.y + hp * (phase - 2) * 0.3, rot.z);
+      g.rotation.set(rot.x + hp * 0.25, rot.y + hp * (phase - 3) * 0.1, rot.z);
     }
 
     if (portal) {

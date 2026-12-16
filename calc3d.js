@@ -67,8 +67,10 @@ function start(host) {
         // RoundedBoxGeometry keeps the box's 6 face groups: +x, -x, +y, -y, +z (front), -z
         const m = new THREE.Mesh(geo, [side, side, side, side, front, side]);
         m.rotation.y = (Math.random() - 0.5) * 0.16; // stacked by hand, not by a machine
-        b = { m, front, key: k, y: 4 + Math.random(), vy: 0 };
-        m.position.y = b.y;
+        // the new top block drops from above; one that goes under others slides in from the side, so nothing passes through a block
+        const i = keys.indexOf(k), top = i === keys.length - 1;
+        b = { m, front, key: k, y: top ? H / 2 + i * (H + GAP) + 3 : H / 2 + i * (H + GAP), vy: 0, x: top ? 0 : (Math.random() < 0.5 ? -6 : 6) };
+        m.position.set(b.x, b.y, 0);
         tower.add(m);
         blocks.set(k, b);
       } else if (b.label !== labels[k]) { // language changed
@@ -105,9 +107,13 @@ function start(host) {
     t += dt;
     order.forEach((k, i) => {
       const b = blocks.get(k), target = H / 2 + i * (H + GAP);
-      b.vy += ((target - b.y) * 90 - b.vy * 9) * dt; // a spring: drops in, bounces a little, settles
-      b.y += b.vy * dt;
-      b.m.position.y = b.y;
+      if (b.y > target + 1e-3 || b.vy > 0) { // falling (or bouncing): gravity, and the block below is solid
+        b.vy -= 22 * dt;
+        b.y += b.vy * dt;
+        if (b.y <= target) { b.y = target; b.vy = b.vy < -2 ? -b.vy * 0.22 : 0; }
+      } else { b.y += (target - b.y) * (1 - Math.exp(-dt * 14)); b.vy = 0; } // lifted when a block slides in below
+      b.x += (0 - b.x) * (1 - Math.exp(-dt * 7));
+      b.m.position.set(b.x, b.y, 0);
     });
     for (let i = leaving.length - 1; i >= 0; i--) {
       const b = leaving[i];

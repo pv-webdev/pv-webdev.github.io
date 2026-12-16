@@ -168,7 +168,7 @@ section { padding-block: 120px; }
 .quote { position: sticky; top: 100px; padding: 24px 28px 28px; border-radius: var(--r-card); background: linear-gradient(160deg, #2a1236, #170a20); border: 1px solid var(--line); }
 .tower { position: relative; height: 300px; margin: -4px -8px 10px; }
 .tower canvas { display: block; width: 100%; height: 100%; }
-.tower-empty { position: absolute; inset: 0; display: grid; place-items: center; padding: 0 36px; text-align: center; color: var(--muted); pointer-events: none; }
+.tower-empty { position: absolute; inset: 0; display: grid; place-items: start center; padding: 14px 36px 0; text-align: center; color: var(--muted); pointer-events: none; }
 .q-sum { margin: 0 0 22px; }
 .q-sum dt { color: var(--muted); font-size: 14.5px; }
 .q-sum dd { margin: 2px 0 14px; white-space: nowrap; font: 700 clamp(28px, 2.6vw, 38px)/1.1 var(--display); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
@@ -216,6 +216,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
   .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .bento { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: none; }
   .cell.big { grid-row: auto; grid-column: span 2; }
+  .cell i { position: static; margin-bottom: 14px; }
 }
 @media (max-width: 680px) {
   .wrap { width: min(1320px, 100% - 32px); }
@@ -433,11 +434,11 @@ document.addEventListener("click", async e => {
 
 /* quote calculator. shortcut: indicative ranges, edit OPTIONS when your rates change */
 const OPTIONS = {
-  site: { min: 900, max: 1800, dMin: 4, dMax: 7, icon: "ph-browser", c: "#ff9a6c" },
-  orders: { min: 800, max: 1500, dMin: 3, dMax: 6, icon: "ph-shopping-cart-simple", c: "#c77dff" },
-  excel: { min: 300, max: 900, dMin: 2, dMax: 4, icon: "ph-microsoft-excel-logo", c: "#ff6fa8" },
-  scrape: { min: 500, max: 1200, dMin: 3, dMax: 5, icon: "ph-magnifying-glass", c: "#8a5cff" },
-  langs: { min: 200, max: 400, dMin: 1, dMax: 2, icon: "ph-translate", c: "#ffd28a" },
+  site: { min: 450, max: 900, dMin: 4, dMax: 7, icon: "ph-browser", c: "#ff9a6c" },
+  orders: { min: 400, max: 750, dMin: 3, dMax: 6, icon: "ph-shopping-cart-simple", c: "#c77dff" },
+  excel: { min: 150, max: 450, dMin: 2, dMax: 4, icon: "ph-microsoft-excel-logo", c: "#ff6fa8" },
+  scrape: { min: 250, max: 600, dMin: 3, dMax: 5, icon: "ph-magnifying-glass", c: "#8a5cff" },
+  langs: { min: 100, max: 200, dMin: 1, dMax: 2, icon: "ph-translate", c: "#ffd28a" },
 };
 const picked = new Set();
 const shown = { min: 0, max: 0 };
