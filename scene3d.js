@@ -26,7 +26,7 @@ function start(host) {
   renderer.toneMapping = THREE.NeutralToneMapping;
 
   const scene = new THREE.Scene();
-  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+  { const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; pm.dispose(); }
   scene.environmentIntensity = 0.8;
   scene.fog = new THREE.Fog(0x12061a, 12, 30); // far shapes sink into the plum night, so text over them stays readable
   const FOV = 34, CAM_Z = 12;

@@ -36,7 +36,7 @@ function start(host) {
   perf3d.onLite(() => { renderer.setPixelRatio(1); resize(); });
 
   const scene = new THREE.Scene();
-  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+  { const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; pm.dispose(); }
   scene.environmentIntensity = 0.9;
   const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 60);
   const sun = new THREE.DirectionalLight(0xffe0d0, 1.6);
@@ -57,6 +57,11 @@ function start(host) {
   function sideMat(color) {
     return new THREE.MeshPhysicalMaterial({ color, roughness: 0.18, clearcoat: 1, iridescence: 0.45, iridescenceIOR: 1.4, emissive: color, emissiveIntensity: 0.06 });
   }
+  function redrawWhenFont(mat, text, color) {
+    const font = "700 60px Unbounded";
+    if (document.fonts.check(font, text)) return;
+    document.fonts.load(font, text).then(() => { if (!mat.map) return; mat.map.dispose(); mat.map = label(text, color); });
+  }
   function update({ keys, labels, colors }) {
     for (const [k, b] of blocks) if (!keys.includes(k)) { b.t = 0; b.dir = Math.random() < 0.5 ? -1 : 1; leaving.push(b); blocks.delete(k); }
     for (const k of keys) {
@@ -64,6 +69,7 @@ function start(host) {
       if (!b) {
         const side = sideMat(colors[k]);
         const front = new THREE.MeshStandardMaterial({ map: label(labels[k], colors[k]), roughness: 0.35 });
+        redrawWhenFont(front, labels[k], colors[k]);
         // RoundedBoxGeometry keeps the box's 6 face groups: +x, -x, +y, -y, +z (front), -z
         const m = new THREE.Mesh(geo, [side, side, side, side, front, side]);
         m.rotation.y = (Math.random() - 0.5) * 0.16; // stacked by hand, not by a machine
@@ -76,6 +82,7 @@ function start(host) {
       } else if (b.label !== labels[k]) { // language changed
         b.front.map.dispose();
         b.front.map = label(labels[k], colors[k]);
+        redrawWhenFont(b.front, labels[k], colors[k]);
       }
       b.label = labels[k];
     }
@@ -121,7 +128,7 @@ function start(host) {
       b.m.position.x += b.dir * dt * 7;
       b.m.rotation.z -= b.dir * dt * 3;
       b.m.scale.setScalar(Math.max(0.001, 1 - b.t / 0.4));
-      if (b.t >= 0.4) { b.m.removeFromParent(); b.front.map.dispose(); leaving.splice(i, 1); }
+      if (b.t >= 0.4) { b.m.removeFromParent(); b.front.map.dispose(); new Set(b.m.material).forEach(m => m.dispose()); leaving.splice(i, 1); }
     }
     tower.rotation.y += (Math.sin(t * 0.45) * 0.35 - 0.45 + pointer.x * 0.6 - tower.rotation.y) * 0.06;
     // the camera rises and backs off as the stack grows, so the whole project stays in frame

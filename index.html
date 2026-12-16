@@ -16,7 +16,7 @@
 <meta property="og:locale" content="pl_PL">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#12061a">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%2317201a%22/%3E%3Ccircle cx=%2224%22 cy=%2224%22 r=%2210%22 fill=%22%23ff5a36%22/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23f7edf6%22/%3E%3Ccircle cx=%2226%22 cy=%2226%22 r=%2210%22 fill=%22%23ff9a6c%22/%3E%3Ctext x=%2214%22 y=%2221%22 font-family=%22Arial%22 font-weight=%22800%22 font-size=%2214%22 text-anchor=%22middle%22 fill=%22%2312061a%22%3Epv%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500..800&family=Onest:wght@400..700&display=swap">
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
@@ -181,7 +181,8 @@ section { padding-block: 120px; }
 
 /* contact */
 .contact { padding-block: 40px 140px; }
-.contact h2 { font-size: clamp(60px, 13vw, 210px); letter-spacing: -.06em; line-height: .95; }
+.contact h2 { font-size: clamp(40px, 13vw, 210px); letter-spacing: -.06em; line-height: .95; }
+:lang(uk) .contact h2, :lang(ru) .contact h2 { font-size: clamp(36px, 10.5vw, 180px); } /* "Напишите." is twice as long as "Napisz." */
 .contact h2 span:last-child { color: var(--accent); }
 .contact-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 32px; align-items: end; margin-top: 40px; padding-top: 40px; border-top: 1px solid var(--line); }
 .contact-row p { font-size: 20px; color: var(--muted); max-width: 46ch; }
@@ -218,6 +219,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
   .cell.big { grid-row: auto; grid-column: span 2; }
   .cell i { position: static; margin-bottom: 14px; }
 }
+@media (max-width: 860px) { .nav { display: none; } .top .wrap { justify-content: space-between; } }
 @media (max-width: 680px) {
   .wrap { width: min(1320px, 100% - 32px); }
   .nav { display: none; }
@@ -374,7 +376,8 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
       <fieldset class="opts" data-opts></fieldset>
       <div class="quote">
         <div class="tower" data-tower aria-hidden="true"><p class="tower-empty" data-tower-empty data-i18n="calc.empty"></p></div>
-        <dl class="q-sum" aria-live="polite">
+        <p class="sr-only" aria-live="polite" data-q-live></p>
+        <dl class="q-sum">
           <dt data-i18n="calc.price"></dt><dd data-q-price></dd>
           <dt data-i18n="calc.time"></dt><dd data-q-time></dd>
         </dl>
@@ -434,11 +437,11 @@ document.addEventListener("click", async e => {
 
 /* quote calculator. shortcut: indicative ranges, edit OPTIONS when your rates change */
 const OPTIONS = {
-  site: { min: 450, max: 900, dMin: 4, dMax: 7, icon: "ph-browser", c: "#ff9a6c" },
-  orders: { min: 400, max: 750, dMin: 3, dMax: 6, icon: "ph-shopping-cart-simple", c: "#c77dff" },
-  excel: { min: 150, max: 450, dMin: 2, dMax: 4, icon: "ph-microsoft-excel-logo", c: "#ff6fa8" },
-  scrape: { min: 250, max: 600, dMin: 3, dMax: 5, icon: "ph-magnifying-glass", c: "#8a5cff" },
-  langs: { min: 100, max: 200, dMin: 1, dMax: 2, icon: "ph-translate", c: "#ffd28a" },
+  site: { min: 180, max: 360, dMin: 4, dMax: 7, icon: "ph-browser", c: "#ff9a6c" },
+  orders: { min: 160, max: 300, dMin: 3, dMax: 6, icon: "ph-shopping-cart-simple", c: "#c77dff" },
+  excel: { min: 60, max: 180, dMin: 2, dMax: 4, icon: "ph-microsoft-excel-logo", c: "#ff6fa8" },
+  scrape: { min: 100, max: 240, dMin: 3, dMax: 5, icon: "ph-magnifying-glass", c: "#8a5cff" },
+  langs: { min: 40, max: 80, dMin: 1, dMax: 2, icon: "ph-translate", c: "#ffd28a" },
 };
 const picked = new Set();
 const shown = { min: 0, max: 0 };
@@ -468,6 +471,7 @@ function quote(instant) {
   cancelAnimationFrame(quote.raf);
   if (instant) paint(1);
   else (function step(now) { const k = Math.min(1, (now - t0) / 500); paint(1 - (1 - k) ** 3); if (k < 1) quote.raf = requestAnimationFrame(step); })(t0);
+  $("[data-q-live]").textContent = keys.length ? `${t("calc.price")}: ${numFmt().format(min)}–${numFmt().format(max)} ${t("calc.cur")}. ${t("calc.time")}: ${$("[data-q-time]").textContent}.` : "";
   window.calcState = { keys, labels: Object.fromEntries(keys.map(k => [k, t("o." + k + ".s")])), colors: Object.fromEntries(keys.map(k => [k, OPTIONS[k].c])) };
   dispatchEvent(new CustomEvent("calc:change", { detail: window.calcState }));
 }
