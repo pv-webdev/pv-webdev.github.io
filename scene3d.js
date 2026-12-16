@@ -55,7 +55,7 @@ function start(host) {
     const face = new THREE.Mesh(new THREE.PlaneGeometry(W, H), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false, fog: false }));
     face.position.z = 0.065;
     g.add(new THREE.Mesh(new RoundedBoxGeometry(W + 0.14, H + 0.14, 0.12, 4, 0.07), slabMat), face);
-    g.userData = { base: new THREE.Vector3(...p), out: new THREE.Vector3(...out), rot: new THREE.Euler(...r), phase: i * 2.1 };
+    g.userData = { base: new THREE.Vector3(...p), out: new THREE.Vector3(...out), rot: new THREE.Euler(...r), phase: i * 2.1, src, scroll: 0 };
     panelsGroup.add(g);
     return g;
   });
@@ -128,6 +128,18 @@ function start(host) {
     canvas.style.zIndex = "";
     portal = null;
   });
+  // live preview: each panel swaps to a tall shot of its site and scrolls through it, like someone browsing
+  panels.forEach(g => loader.load(g.userData.src.replace(".jpg", "-tall.jpg"), t => {
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    t.repeat.y = Math.min(1, t.image.width / (W / H) / t.image.height); // one screen of the page
+    t.offset.y = 1 - t.repeat.y; // its top
+    const face = g.children[1];
+    face.material.map.dispose();
+    face.material.map = t;
+    g.userData.tall = t;
+  }));
+  let hoverPanel = -1; // the panel under the pointer holds still, so it can be read
   // the hero panels themselves are clickable
   const picker = new THREE.Raycaster(), pickNdc = new THREE.Vector2(9, 9);
   const faces = panels.map(g => g.children[1]);
@@ -137,7 +149,8 @@ function start(host) {
     const hit = picker.intersectObjects(faces, false)[0];
     return hit ? faces.indexOf(hit.object) : -1;
   };
-  host.addEventListener("pointermove", e => { host.style.cursor = panelAt(e.clientX, e.clientY) >= 0 ? "pointer" : ""; });
+  host.addEventListener("pointermove", e => { hoverPanel = panelAt(e.clientX, e.clientY); host.style.cursor = hoverPanel >= 0 ? "pointer" : ""; });
+  host.addEventListener("pointerleave", () => { hoverPanel = -1; });
   host.addEventListener("click", async e => {
     const i = panelAt(e.clientX, e.clientY);
     if (i < 0) return;
@@ -175,6 +188,13 @@ function start(host) {
       g.position.lerpVectors(base, out, hp);
       g.position.y += Math.sin(t * 0.7 + phase) * 0.12;
       g.rotation.set(rot.x + hp * 0.25, rot.y + hp * (phase - 3) * 0.1, rot.z);
+      const tall = g.userData.tall;
+      if (tall) { // 16 s loop: rest at the top, scroll down, rest at the bottom, scroll back
+        if (panels.indexOf(g) !== hoverPanel) g.userData.scroll += Math.min(0.05, dtReal) * pace;
+        const u = ((g.userData.scroll + phase * 2.3) % 16) / 16, ease = k => (k < 0.5 ? 4 * k ** 3 : 1 - (-2 * k + 2) ** 3 / 2);
+        const pos = u < 0.12 ? 0 : u < 0.5 ? ease((u - 0.12) / 0.38) : u < 0.62 ? 1 : 1 - ease((u - 0.62) / 0.38);
+        tall.offset.y = (1 - tall.repeat.y) * (1 - pos);
+      }
     }
 
     if (portal) {
