@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>pv-webdev | Strony i Excel dla małych firm</title>
-<meta name="description" content="Strony z zamówieniami online, raporty w Excelu i automatyzacje dla małych firm. Projekty z działającym demo.">
+<title>pv-webdev | Programista full-stack: strony, integracje, automatyzacje</title>
+<meta name="description" content="Programista full-stack: aplikacje webowe, integracje sklepów (Allegro, BaseLinker, Shoper), automatyzacja z AI, KSeF i raporty w Excelu. Projekty z działającym demo.">
 <!-- link previews (Messenger, WhatsApp, LinkedIn, Useme): crawlers need absolute URLs -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://pv-webdev.github.io/">
-<meta property="og:title" content="pv-webdev | Strony i Excel dla małych firm">
-<meta property="og:description" content="Strony z zamówieniami online, raporty w Excelu i automatyzacje dla małych firm. Projekty z działającym demo.">
+<meta property="og:title" content="pv-webdev | Programista full-stack: strony, integracje, automatyzacje">
+<meta property="og:description" content="Programista full-stack: aplikacje webowe, integracje sklepów (Allegro, BaseLinker, Shoper), automatyzacja z AI, KSeF i raporty w Excelu. Projekty z działającym demo.">
 <meta property="og:image" content="https://pv-webdev.github.io/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -95,6 +95,8 @@ img { display: block; max-width: 100%; height: auto; }
 .hero-grid { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 24px 48px; align-items: start; }
 .hero h1 { grid-column: 1 / -1; }
 .hero h1 { font-size: clamp(40px, 6vw, 92px); }
+/* long words (automatyzacje, автоматизация) must fit a 360px phone */
+@media (max-width: 520px) { .hero h1 { font-size: 8.4vw; } }
 .hero h1 > span, .hero h1 em { display: block; }
 .hero h1 em { font-style: normal; color: var(--accent); }
 .hero .sub { margin-top: 8px; font-size: 20px; line-height: 1.55; color: var(--muted); max-width: 42ch; }
@@ -106,7 +108,8 @@ img { display: block; max-width: 100%; height: auto; }
 .about { padding-block: 40px 120px; }
 .about h2 span:last-child { color: var(--accent); }
 .about .lead { margin-top: 28px; max-width: 30ch; font: 500 clamp(24px, 2.6vw, 38px)/1.3 var(--body); letter-spacing: -.01em; }
-.langs-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 36px; color: var(--muted); }
+.langs-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 28px; color: var(--muted); }
+.langs-row > span { min-width: 9ch; }
 .langs-row ul { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
 .langs-row li { padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); font-weight: 600; font-size: 15px; }
 .hero .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 40px; }
@@ -140,7 +143,7 @@ section { padding-block: 120px; }
 .sec-head p { font-size: 19px; color: var(--muted); max-width: 56ch; }
 .stack { display: grid; gap: 28px; }
 .proj { position: sticky; top: calc(96px + var(--i) * 18px); display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); min-height: min(78vh, 700px); border-radius: var(--r-card); overflow: hidden; color: #fbfaf7; box-shadow: 0 -30px 60px -30px rgb(0 0 0 / .7); }
-.proj.red { background: linear-gradient(140deg, #7a1420, #3d0710); } .proj.green { background: linear-gradient(140deg, #0b5257, #052a2d); } .proj.blue { background: linear-gradient(140deg, #2d2690, #120f4a); }
+.proj.red { background: linear-gradient(140deg, #7a1420, #3d0710); } .proj.green { background: linear-gradient(140deg, #0b5257, #052a2d); } .proj.blue { background: linear-gradient(140deg, #2d2690, #120f4a); } .proj.navy { background: linear-gradient(140deg, #0f3f7a, #06193a); }
 .proj-body { display: flex; flex-direction: column; gap: 18px; padding: 56px; }
 .proj .kind { font-weight: 600; color: rgb(251 250 247 / .75); }
 .proj h3 { font-size: clamp(30px, 3.3vw, 50px); }
@@ -168,6 +171,7 @@ section { padding-block: 120px; }
 .bento { display: grid; grid-template-columns: 1.3fr 1fr 1fr; grid-template-rows: repeat(2, minmax(220px, auto)); gap: 20px; }
 .cell { position: relative; display: flex; flex-direction: column; justify-content: flex-end; gap: 10px; padding: 32px; border-radius: var(--r-card); background: var(--surface); border: 1px solid var(--line); overflow: hidden; }
 .cell i { position: absolute; top: 28px; left: 32px; font-size: 34px; color: var(--accent); }
+.cell { padding-top: 86px; } /* room for the icon when the text runs to three lines */
 .cell h3 { font-size: 24px; }
 .cell p { color: var(--muted); font-size: 16px; max-width: 36ch; }
 .cell.big { grid-row: span 2; background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
@@ -281,7 +285,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
   <section class="hero" aria-labelledby="hero-title">
     <div class="wrap hero-grid">
       <p class="avail"><i aria-hidden="true"></i><span data-i18n="hero.avail"></span></p>
-      <h1 id="hero-title"><span data-i18n="hero.t1">Strony i Excel</span><em data-i18n="hero.t2">dla małych firm</em></h1>
+      <h1 id="hero-title"><span data-i18n="hero.t1">Strony i automatyzacje</span><em data-i18n="hero.t2">dla Twojej firmy</em></h1>
       <div>
         <p class="sub" data-i18n="hero.sub"></p>
         <div class="actions">
@@ -302,7 +306,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
   <div class="ticker" aria-hidden="true"><div class="ticker-track" data-ticker></div></div>
 
   <div class="wrap facts" data-depth>
-    <div class="fact reveal"><strong>3<span>.</span></strong><p data-i18n="f1"></p></div>
+    <div class="fact reveal"><strong>4<span>.</span></strong><p data-i18n="f1"></p></div>
     <div class="fact reveal"><strong>4<span>.</span></strong><p data-i18n="f2"></p></div>
     <div class="fact reveal"><strong>0<span> zł</span></strong><p data-i18n="f3"></p></div>
   </div>
@@ -355,12 +359,29 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
         </div>
         <div class="proj-shot"><img src="img/monitor-cen.jpg" data-i18n-attr="alt:p3.alt" alt="" width="1200" height="750" loading="lazy"></div>
       </article>
+      <article class="proj navy" style="--i:3">
+        <div class="proj-body">
+          <span class="kind" data-i18n="p4.kind"></span>
+          <h3 data-i18n="p4.title"></h3>
+          <p data-i18n="p4.desc"></p>
+          <div class="metric"><strong>90</strong><span data-i18n="p4.metric"></span></div>
+          <div class="tags"><span>Nuxt</span><span>Vue</span><span>Tailwind</span><span>Three.js</span></div>
+          <div class="links">
+            <a class="btn btn-accent btn-sm" data-href="demo:sync-cen"><span data-i18n="demo"></span><i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+            <a class="btn btn-line btn-sm" data-href="code:sync-cen"><i class="ph ph-github-logo" aria-hidden="true"></i><span data-i18n="code"></span></a>
+          </div>
+        </div>
+        <div class="proj-shot"><img src="img/sync-cen.jpg" data-i18n-attr="alt:p4.alt" alt="" width="1200" height="750" loading="lazy"></div>
+      </article>
     </div>
   </section>
 
   <section class="wrap about" id="o-mnie" aria-labelledby="ab-title" data-depth>
     <h2 id="ab-title" class="reveal"><span data-i18n="ab.title"></span><span>.</span></h2>
     <p class="lead reveal" data-i18n="ab.p"></p>
+    <div class="langs-row reveal"><span data-i18n="ab.tech"></span>
+      <ul><li>TypeScript</li><li>React</li><li>Vue / Nuxt</li><li>Node.js</li><li>Python</li><li>SQL</li><li>REST API</li><li>Three.js</li><li>Google Apps Script</li><li>OpenAI / Claude API</li></ul>
+    </div>
     <div class="langs-row reveal"><span data-i18n="ab.langs"></span>
       <ul><li lang="pl">Polski</li><li lang="en">English</li><li lang="ru">Русский</li></ul>
     </div>
@@ -379,10 +400,11 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
   <section class="wrap" id="uslugi" aria-labelledby="svc-title" data-depth>
     <div class="sec-head reveal"><h2 id="svc-title" data-i18n="svc.title"></h2></div>
     <div class="bento">
-      <div class="cell big reveal" data-tilt="5"><i class="ph ph-shopping-cart-simple" aria-hidden="true"></i><h3 data-i18n="v1.t"></h3><p data-i18n="v1.p"></p></div>
-      <div class="cell reveal" data-tilt="8"><i class="ph ph-browser" aria-hidden="true"></i><h3 data-i18n="v2.t"></h3><p data-i18n="v2.p"></p></div>
-      <div class="cell reveal" data-tilt="8"><i class="ph ph-microsoft-excel-logo" aria-hidden="true"></i><h3 data-i18n="v3.t"></h3><p data-i18n="v3.p"></p></div>
-      <div class="cell wide reveal" data-tilt="4"><i class="ph ph-magnifying-glass" aria-hidden="true"></i><h3 data-i18n="v4.t"></h3><p data-i18n="v4.p"></p></div>
+      <div class="cell big reveal" data-tilt="5"><i class="ph ph-browser" aria-hidden="true"></i><h3 data-i18n="v1.t"></h3><p data-i18n="v1.p"></p></div>
+      <div class="cell reveal" data-tilt="8"><i class="ph ph-plugs-connected" aria-hidden="true"></i><h3 data-i18n="v2.t"></h3><p data-i18n="v2.p"></p></div>
+      <div class="cell reveal" data-tilt="8"><i class="ph ph-sparkle" aria-hidden="true"></i><h3 data-i18n="v3.t"></h3><p data-i18n="v3.p"></p></div>
+      <div class="cell reveal" data-tilt="8"><i class="ph ph-microsoft-excel-logo" aria-hidden="true"></i><h3 data-i18n="v4.t"></h3><p data-i18n="v4.p"></p></div>
+      <div class="cell reveal" data-tilt="8"><i class="ph ph-database" aria-hidden="true"></i><h3 data-i18n="v5.t"></h3><p data-i18n="v5.p"></p></div>
     </div>
     <ul class="terms reveal">
       <li><i class="ph ph-check-circle" aria-hidden="true"></i><span data-i18n="t1"></span></li>
@@ -418,7 +440,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 <script src="fx.js" defer></script>
 <script type="module" src="scene3d.js"></script>
 <script src="tilt.js" defer></script>
-<script src="i18n.js?v=2026-12-19"></script>
+<script src="i18n.js?v=2026-12-19d"></script>
 <script>
 // Contact links: fill in when the profiles are ready. Empty ones are not shown.
 const CONTACT = { useme: "https://useme.com/pl/roles/contractor/pv-webdev,739271/", upwork: "https://www.upwork.com/freelancers/~01355da070db4a523e", email: "", github: "https://github.com/pv-webdev" };
@@ -492,7 +514,7 @@ if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
   torch.setAttribute("aria-hidden", "true");
   document.body.prepend(torch);
   const BITS = ["Pizza z ognia w 90 s", "=SUMPRODUCT(D2:D480)", "£49.90 ▼ 12.4%", "07:00 cron ✓", "wa.me/?text=Zamówienie", "new THREE.Mesh()", "pl · en · uk · ru",
-    "GET /robots.txt 200", "zamówienie #1042", "1 234,50 zł → 1234.5", "<canvas data-3d>", "git push origin main", "ul. Ceglana 14", "LCP 0.3 s",
+    "GET /robots.txt 200", "zamówienie #1042", "1 234,50 zł → 1234.5", "<canvas data-3d>", "git push origin main", "BaseLinker: getOrders()", "LCP 0.3 s",
     "SELECT min(price) FROM history", "Raport_sprzedazy.xlsx", "lerp: 0.085", "450°C · 48 h", "fetch(\"report-pl.xlsx\")", "font: Unbounded 700",
     "Δ +32 drożej", "row 472 · OK", "UTF-8 / Windows-1250", "useme.com ✓ faktura", "perspective(1400px)", "#ff9a6c", "IntersectionObserver", "const portal = …"];
   const scatter = () => {
