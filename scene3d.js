@@ -28,18 +28,18 @@ function start(host) {
   const scene = new THREE.Scene();
   { const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; pm.dispose(); }
   scene.environmentIntensity = 0.8;
-  scene.fog = new THREE.Fog(0x12061a, 12, 30); // far shapes sink into the plum night, so text over them stays readable
+  scene.fog = new THREE.Fog(0x0b0b0c, 12, 30); // far shapes sink into the night, so text over them stays readable
   const FOV = 34, CAM_Z = 12;
   const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 100);
   camera.position.z = CAM_Z;
   const key = new THREE.DirectionalLight(0xffe2d4, 1.5);
   key.position.set(3, 4, 6);
-  scene.add(key, new THREE.AmbientLight(0x6a3d7a, 0.7));
+  scene.add(key, new THREE.AmbientLight(0x6e6660, 0.65));
   const worldPerPx = () => (2 * CAM_Z * Math.tan(THREE.MathUtils.degToRad(FOV / 2))) / innerHeight;
 
   // project panels, pinned to the .shots box
   const loader = new THREE.TextureLoader();
-  const slabMat = new THREE.MeshPhysicalMaterial({ color: 0x2a1236, metalness: 0.2, roughness: 0.25, clearcoat: 1, clearcoatRoughness: 0.1 });
+  const slabMat = new THREE.MeshPhysicalMaterial({ color: 0x1c1b1e, metalness: 0.2, roughness: 0.25, clearcoat: 1, clearcoatRoughness: 0.1 });
   const W = 3.4, H = W / 1.6, PANELS_W = 6.8;
   const panelsGroup = new THREE.Group();
   scene.add(panelsGroup);
@@ -64,7 +64,7 @@ function start(host) {
   const pageWorld = () => document.documentElement.scrollHeight * worldPerPx();
   const shapes = [];
   const geos = [new THREE.SphereGeometry(1, 48, 32), new THREE.TorusGeometry(0.8, 0.28, 32, 96), new THREE.IcosahedronGeometry(1, 1)];
-  const colors = [0xff9a6c, 0xc77dff, 0xff6fa8, 0x8a5cff];
+  const colors = [0xff9a6c, 0xffc46b, 0xff6f61, 0xe8c9a8];
   const COUNT = narrow ? 14 : 30;
   for (let i = 0; i < COUNT; i++) {
     const kind = i % 5 === 0 ? 1 : i % 7 === 0 ? 2 : 0;
