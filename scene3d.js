@@ -47,7 +47,6 @@ function start(host) {
     { src: "img/monitor-cen.jpg", p: [-1.35, 1.05, -1.6], r: [0.05, 0.42, 0.05], out: [-2.6, 1.8, -3] },
     { src: "img/excel-raport.jpg", p: [1.25, 0.35, -0.5], r: [-0.04, -0.36, -0.03], out: [2.8, 0.6, -1.5] },
     { src: "img/pizzeria-zar.jpg", p: [-0.35, -1.05, 0.8], r: [0.08, 0.18, 0.02], out: [-0.6, -2.2, 2.4] },
-    { src: "img/sync-cen.jpg", p: [1.55, 1.7, -2.6], r: [0.06, -0.44, 0.04], out: [3.2, 2.8, -4.4] },
   ].map(({ src, p, r, out }, i) => {
     const g = new THREE.Group();
     const tex = loader.load(src);
@@ -103,7 +102,7 @@ function start(host) {
   };
 
   // portal: the chosen panel flies onto the camera and fills the screen, then the project page opens
-  const REPOS = ["monitor-cen", "excel-raport", "pizzeria-zar", "sync-cen"];
+  const REPOS = ["monitor-cen", "excel-raport", "pizzeria-zar"];
   let portal = null;
   const ndcOf = v => v.clone().project(camera);
   window.hubPortal = (repo, fromEl) => new Promise(resolve => {

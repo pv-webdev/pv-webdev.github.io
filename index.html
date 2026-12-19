@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>pv-webdev | Programista full-stack: strony, integracje, automatyzacje</title>
-<meta name="description" content="Programista full-stack: aplikacje webowe, integracje sklepów (Allegro, BaseLinker, Shoper), automatyzacja z AI, KSeF i raporty w Excelu. Projekty z działającym demo.">
+<meta name="description" content="Programista full-stack: aplikacje webowe, integracje systemów przez API, automatyzacja z AI i raporty w Excelu. Projekty z działającym demo.">
 <!-- link previews (Messenger, WhatsApp, LinkedIn, Useme): crawlers need absolute URLs -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://pv-webdev.github.io/">
 <meta property="og:title" content="pv-webdev | Programista full-stack: strony, integracje, automatyzacje">
-<meta property="og:description" content="Programista full-stack: aplikacje webowe, integracje sklepów (Allegro, BaseLinker, Shoper), automatyzacja z AI, KSeF i raporty w Excelu. Projekty z działającym demo.">
+<meta property="og:description" content="Programista full-stack: aplikacje webowe, integracje systemów przez API, automatyzacja z AI i raporty w Excelu. Projekty z działającym demo.">
 <meta property="og:image" content="https://pv-webdev.github.io/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -112,6 +112,16 @@ img { display: block; max-width: 100%; height: auto; }
 .langs-row > span { min-width: 9ch; }
 .langs-row ul { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
 .langs-row li { padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); font-weight: 600; font-size: 15px; }
+.skills { margin-top: 56px; }
+.skills-label { margin: 0 0 16px; color: var(--muted); }
+.skill-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
+.skill { grid-column: span 2; padding: 26px; border: 1px solid var(--line); border-radius: var(--r-card); background: var(--surface); }
+.skill:nth-child(n+4) { grid-column: span 3; }
+.skill h3 { font-size: 19px; letter-spacing: -.02em; margin-bottom: 18px; }
+.skill ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.skill li { padding: 6px 13px; border: 1px solid var(--line); border-radius: 999px; font-size: 14px; font-weight: 600; }
+@media (max-width: 1060px) { .skill-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .skill, .skill:nth-child(n+4) { grid-column: auto; } .skill:last-child { grid-column: 1 / -1; } }
+@media (max-width: 680px) { .skill-grid { grid-template-columns: minmax(0, 1fr); } .skill { padding: 22px; } }
 .hero .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 40px; }
 .shots { position: relative; aspect-ratio: 1.3; perspective: 1400px; margin-top: -70px; }
 .scene3d { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
@@ -132,7 +142,7 @@ img { display: block; max-width: 100%; height: auto; }
 @keyframes marquee { to { transform: translateX(-50%); } }
 
 /* numbers */
-.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; padding-block: 88px 24px; }
+.facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; padding-block: 88px 24px; }
 .fact strong { display: block; font: 700 clamp(56px, 7vw, 108px)/.9 var(--display); letter-spacing: -.05em; }
 .fact strong span { color: var(--accent); }
 .fact p { margin-top: 14px; color: var(--muted); max-width: 28ch; }
@@ -143,7 +153,7 @@ section { padding-block: 120px; }
 .sec-head p { font-size: 19px; color: var(--muted); max-width: 56ch; }
 .stack { display: grid; gap: 28px; }
 .proj { position: sticky; top: calc(96px + var(--i) * 18px); display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); min-height: min(78vh, 700px); border-radius: var(--r-card); overflow: hidden; color: #fbfaf7; box-shadow: 0 -30px 60px -30px rgb(0 0 0 / .7); }
-.proj.red { background: linear-gradient(140deg, #7a1420, #3d0710); } .proj.green { background: linear-gradient(140deg, #0b5257, #052a2d); } .proj.blue { background: linear-gradient(140deg, #2d2690, #120f4a); } .proj.navy { background: linear-gradient(140deg, #0f3f7a, #06193a); }
+.proj.red { background: linear-gradient(140deg, #7a1420, #3d0710); } .proj.green { background: linear-gradient(140deg, #0b5257, #052a2d); } .proj.blue { background: linear-gradient(140deg, #2d2690, #120f4a); }
 .proj-body { display: flex; flex-direction: column; gap: 18px; padding: 56px; }
 .proj .kind { font-weight: 600; color: rgb(251 250 247 / .75); }
 .proj h3 { font-size: clamp(30px, 3.3vw, 50px); }
@@ -306,8 +316,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
   <div class="ticker" aria-hidden="true"><div class="ticker-track" data-ticker></div></div>
 
   <div class="wrap facts" data-depth>
-    <div class="fact reveal"><strong>4<span>.</span></strong><p data-i18n="f1"></p></div>
-    <div class="fact reveal"><strong>4<span>.</span></strong><p data-i18n="f2"></p></div>
+    <div class="fact reveal"><strong>3<span>.</span></strong><p data-i18n="f1"></p></div>
     <div class="fact reveal"><strong>0<span> zł</span></strong><p data-i18n="f3"></p></div>
   </div>
 
@@ -323,7 +332,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
           <h3 data-i18n="p1.title"></h3>
           <p data-i18n="p1.desc"></p>
           <div class="metric"><strong>0 zł</strong><span data-i18n="p1.metric"></span></div>
-          <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>PL · EN · UA · RU</span></div>
+          <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
           <div class="links">
             <a class="btn btn-accent btn-sm" data-href="demo:pizzeria-zar"><span data-i18n="demo"></span><i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
             <a class="btn btn-line btn-sm" data-href="code:pizzeria-zar"><i class="ph ph-github-logo" aria-hidden="true"></i><span data-i18n="code"></span></a>
@@ -337,7 +346,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
           <h3 data-i18n="p2.title"></h3>
           <p data-i18n="p2.desc"></p>
           <div class="metric"><strong>48</strong><span data-i18n="p2.metric"></span></div>
-          <div class="tags"><span>JavaScript</span><span>ExcelJS</span><span>Excel</span><span>PL · EN · UA · RU</span></div>
+          <div class="tags"><span>JavaScript</span><span>ExcelJS</span><span>Excel</span></div>
           <div class="links">
             <a class="btn btn-accent btn-sm" data-href="demo:excel-raport"><span data-i18n="demo"></span><i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
             <a class="btn btn-line btn-sm" data-href="code:excel-raport"><i class="ph ph-github-logo" aria-hidden="true"></i><span data-i18n="code"></span></a>
@@ -359,31 +368,21 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
         </div>
         <div class="proj-shot"><img src="img/monitor-cen.jpg" data-i18n-attr="alt:p3.alt" alt="" width="1200" height="750" loading="lazy"></div>
       </article>
-      <article class="proj navy" style="--i:3">
-        <div class="proj-body">
-          <span class="kind" data-i18n="p4.kind"></span>
-          <h3 data-i18n="p4.title"></h3>
-          <p data-i18n="p4.desc"></p>
-          <div class="metric"><strong>90</strong><span data-i18n="p4.metric"></span></div>
-          <div class="tags"><span>Nuxt</span><span>Vue</span><span>Tailwind</span><span>Three.js</span></div>
-          <div class="links">
-            <a class="btn btn-accent btn-sm" data-href="demo:sync-cen"><span data-i18n="demo"></span><i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
-            <a class="btn btn-line btn-sm" data-href="code:sync-cen"><i class="ph ph-github-logo" aria-hidden="true"></i><span data-i18n="code"></span></a>
-          </div>
-        </div>
-        <div class="proj-shot"><img src="img/sync-cen.jpg" data-i18n-attr="alt:p4.alt" alt="" width="1200" height="750" loading="lazy"></div>
-      </article>
     </div>
   </section>
 
   <section class="wrap about" id="o-mnie" aria-labelledby="ab-title" data-depth>
     <h2 id="ab-title" class="reveal"><span data-i18n="ab.title"></span><span>.</span></h2>
     <p class="lead reveal" data-i18n="ab.p"></p>
-    <div class="langs-row reveal"><span data-i18n="ab.tech"></span>
-      <ul><li>TypeScript</li><li>React</li><li>Vue / Nuxt</li><li>Node.js</li><li>Python</li><li>SQL</li><li>REST API</li><li>Three.js</li><li>Google Apps Script</li><li>OpenAI / Claude API</li></ul>
-    </div>
-    <div class="langs-row reveal"><span data-i18n="ab.langs"></span>
-      <ul><li lang="pl">Polski</li><li lang="en">English</li><li lang="ru">Русский</li></ul>
+    <div class="skills reveal">
+      <p class="skills-label" data-i18n="ab.tech"></p>
+      <div class="skill-grid">
+        <div class="skill"><h3 data-i18n="sk.fe"></h3><ul><li>TypeScript</li><li>JavaScript</li><li>React</li><li>Next.js</li><li>Vue</li><li>Nuxt</li><li>Tailwind CSS</li><li>Three.js</li><li>HTML / CSS</li></ul></div>
+        <div class="skill"><h3 data-i18n="sk.be"></h3><ul><li>Node.js</li><li>Express</li><li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>MySQL</li><li>SQLite</li><li>Supabase</li><li>REST API</li></ul></div>
+        <div class="skill"><h3 data-i18n="sk.ai"></h3><ul><li>OpenAI API</li><li>Claude API</li><li>Web scraping</li><li>Playwright</li><li>Google Apps Script</li><li>Excel / Power Query</li><li>Google Sheets</li><li>Make / n8n</li></ul></div>
+        <div class="skill"><h3 data-i18n="sk.in"></h3><ul><li>Allegro</li><li>BaseLinker</li><li>Shoper</li><li>WooCommerce</li><li>Shopify</li><li>Stripe</li><li>Przelewy24</li><li>KSeF</li><li>WhatsApp API</li></ul></div>
+        <div class="skill"><h3 data-i18n="sk.tl"></h3><ul><li>Git</li><li>GitHub Actions</li><li>Docker</li><li>Vitest</li><li>pytest</li><li>Vercel</li><li>GitHub Pages</li></ul></div>
+      </div>
     </div>
   </section>
 
@@ -409,7 +408,6 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
     <ul class="terms reveal">
       <li><i class="ph ph-check-circle" aria-hidden="true"></i><span data-i18n="t1"></span></li>
       <li><i class="ph ph-check-circle" aria-hidden="true"></i><span data-i18n="t2"></span></li>
-      <li><i class="ph ph-check-circle" aria-hidden="true"></i><span data-i18n="t3"></span></li>
     </ul>
   </section>
 
@@ -440,7 +438,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 <script src="fx.js" defer></script>
 <script type="module" src="scene3d.js"></script>
 <script src="tilt.js" defer></script>
-<script src="i18n.js?v=2026-12-19d"></script>
+<script src="i18n.js?v=2026-12-19g"></script>
 <script>
 // Contact links: fill in when the profiles are ready. Empty ones are not shown.
 const CONTACT = { useme: "https://useme.com/pl/roles/contractor/pv-webdev,739271/", upwork: "https://www.upwork.com/freelancers/~01355da070db4a523e", email: "", github: "https://github.com/pv-webdev" };
@@ -514,7 +512,7 @@ if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
   torch.setAttribute("aria-hidden", "true");
   document.body.prepend(torch);
   const BITS = ["Pizza z ognia w 90 s", "=SUMPRODUCT(D2:D480)", "£49.90 ▼ 12.4%", "07:00 cron ✓", "wa.me/?text=Zamówienie", "new THREE.Mesh()", "pl · en · uk · ru",
-    "GET /robots.txt 200", "zamówienie #1042", "1 234,50 zł → 1234.5", "<canvas data-3d>", "git push origin main", "BaseLinker: getOrders()", "LCP 0.3 s",
+    "GET /robots.txt 200", "zamówienie #1042", "1 234,50 zł → 1234.5", "<canvas data-3d>", "git push origin main", "await api.get('/orders')", "LCP 0.3 s",
     "SELECT min(price) FROM history", "Raport_sprzedazy.xlsx", "lerp: 0.085", "450°C · 48 h", "fetch(\"report-pl.xlsx\")", "font: Unbounded 700",
     "Δ +32 drożej", "row 472 · OK", "UTF-8 / Windows-1250", "useme.com ✓ faktura", "perspective(1400px)", "#ff9a6c", "IntersectionObserver", "const portal = …"];
   const scatter = () => {
