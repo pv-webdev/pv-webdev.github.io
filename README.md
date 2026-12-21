@@ -8,4 +8,4 @@ Strony i automatyzacje dla małych firm: https://pv-webdev.github.io/
 | Raport sprzedaży z CSV do Excela | [demo](https://pv-webdev.github.io/excel-raport/) | [excel-raport](https://github.com/pv-webdev/excel-raport) |
 | Codzienny monitoring cen | [demo](https://pv-webdev.github.io/monitor-cen/) | [monitor-cen](https://github.com/pv-webdev/monitor-cen) |
 
-Linki kontaktowe ustawia się w stałej `CONTACT` w `index.html`.
+Linki kontaktowe ustawia się w stałej `CONTACT` w `app.js`.

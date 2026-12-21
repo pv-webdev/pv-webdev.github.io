@@ -1,8 +1,7 @@
-// Page-wide 3D: the camera travels down a column of glass shapes as you scroll.
-// The project panels stay pinned to their spot in the hero and fan out into depth as the hero leaves.
-import * as THREE from "three";
-import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
-import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+// The project panels float in the hero and fan out into depth as it leaves. The canvas covers the screen because
+// a clicked panel flies towards you and becomes the project page.
+import * as THREE from "./vendor/three.js";
+import { RoundedBoxGeometry, RoomEnvironment } from "./vendor/three.js";
 
 const host = document.querySelector("[data-shots]");
 if (host) start(host);
@@ -28,7 +27,6 @@ function start(host) {
   const scene = new THREE.Scene();
   { const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; pm.dispose(); }
   scene.environmentIntensity = 0.8;
-  scene.fog = new THREE.Fog(0x0b0b0c, 12, 30); // far shapes sink into the night, so text over them stays readable
   const FOV = 34, CAM_Z = 12;
   const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 100);
   camera.position.z = CAM_Z;
@@ -44,9 +42,9 @@ function start(host) {
   const panelsGroup = new THREE.Group();
   scene.add(panelsGroup);
   const panels = [
-    { src: "img/monitor-cen.jpg", p: [-1.35, 1.05, -1.6], r: [0.05, 0.42, 0.05], out: [-2.6, 1.8, -3] },
-    { src: "img/excel-raport.jpg", p: [1.25, 0.35, -0.5], r: [-0.04, -0.36, -0.03], out: [2.8, 0.6, -1.5] },
-    { src: "img/pizzeria-zar.jpg", p: [-0.35, -1.05, 0.8], r: [0.08, 0.18, 0.02], out: [-0.6, -2.2, 2.4] },
+    { src: "img/monitor-cen.webp", p: [-1.35, 1.05, -1.6], r: [0.05, 0.42, 0.05], out: [-2.6, 1.8, -3] },
+    { src: "img/excel-raport.webp", p: [1.25, 0.35, -0.5], r: [-0.04, -0.36, -0.03], out: [2.8, 0.6, -1.5] },
+    { src: "img/pizzeria-zar.webp", p: [-0.35, -1.05, 0.8], r: [0.08, 0.18, 0.02], out: [-0.6, -2.2, 2.4] },
   ].map(({ src, p, r, out }, i) => {
     const g = new THREE.Group();
     const tex = loader.load(src);
@@ -60,26 +58,6 @@ function start(host) {
     return g;
   });
 
-  // the column of glass shapes the camera travels through, spread over the page height
-  const pageWorld = () => document.documentElement.scrollHeight * worldPerPx();
-  const shapes = [];
-  const geos = [new THREE.SphereGeometry(1, 48, 32), new THREE.TorusGeometry(0.8, 0.28, 32, 96), new THREE.IcosahedronGeometry(1, 1)];
-  const colors = [0xff9a6c, 0xffc46b, 0xff6f61, 0xe8c9a8];
-  const COUNT = narrow ? 14 : 30;
-  for (let i = 0; i < COUNT; i++) {
-    const kind = i % 5 === 0 ? 1 : i % 7 === 0 ? 2 : 0;
-    const c = colors[i % colors.length];
-    const m = new THREE.Mesh(geos[kind], new THREE.MeshPhysicalMaterial({
-      color: c, roughness: kind === 2 ? 0.35 : 0.08, metalness: 0, clearcoat: 1, iridescence: 0.6, iridescenceIOR: 1.4,
-      emissive: c, emissiveIntensity: 0.08, flatShading: kind === 2,
-    }));
-    const s = 0.18 + Math.random() ** 2 * 0.75;
-    m.scale.setScalar(s);
-    m.userData = { u: (i + Math.random()) / COUNT, x: (Math.random() < 0.5 ? -1 : 1) * (3 + Math.random() * 7), z: -13 + Math.random() * 9.5, phase: Math.random() * 6, spin: (Math.random() - 0.5) * 0.6 };
-    scene.add(m);
-    shapes.push(m);
-  }
-
   const resize = () => {
     renderer.setSize(innerWidth, innerHeight, false);
     camera.aspect = innerWidth / innerHeight;
@@ -87,9 +65,7 @@ function start(host) {
   };
   addEventListener("resize", resize);
   resize();
-  const thin = () => shapes.forEach((m, i) => { if (i >= perf3d.count(COUNT)) m.removeFromParent(); }); // light mode keeps a share
-  thin();
-  perf3d.onLite(() => { renderer.setPixelRatio(1); thin(); resize(); });
+  perf3d.onLite(() => { renderer.setPixelRatio(1); resize(); });
 
   const pointer = new THREE.Vector2();
   addEventListener("pointermove", e => pointer.set(e.clientX / innerWidth - 0.5, e.clientY / innerHeight - 0.5), { passive: true });
@@ -129,7 +105,7 @@ function start(host) {
     portal = null;
   });
   // live preview: each panel swaps to a tall shot of its site and scrolls through it, like someone browsing
-  panels.forEach(g => loader.load(g.userData.src.replace(".jpg", "-tall.jpg"), t => {
+  panels.forEach(g => loader.load(g.userData.src.replace(".webp", narrow ? "-tall-s.webp" : "-tall.webp"), t => {
     t.colorSpace = THREE.SRGBColorSpace;
     t.anisotropy = renderer.capabilities.getMaxAnisotropy();
     t.repeat.y = Math.min(1, t.image.width / (W / H) / t.image.height); // one screen of the page
@@ -159,11 +135,14 @@ function start(host) {
   });
 
   const pace = reduce ? 0.6 : 1; // calmer, not frozen, with reduced motion
-  let t = 0, last = performance.now(), tilt = 0;
+  let t = 0, last = performance.now(), tilt = 0, asleep = false;
   renderer.setAnimationLoop(now => {
     const dtReal = (now - last) / 1000;
     t += Math.min(0.05, dtReal) * pace;
     last = now;
+    const gone = host.getBoundingClientRect().bottom < -200 && !portal; // hero off screen: nothing to draw
+    if (gone && asleep) return;
+    asleep = gone;
     const s = window.scroll3d || { y: scrollY, velocity: 0 };
     const k = worldPerPx();
     // camera goes down with the page; the pointer adds a little parallax
@@ -209,14 +188,6 @@ function start(host) {
       if (portal.t === 1 && portal.resolve) { portal.resolve(); portal.resolve = null; }
     }
 
-    // shapes: placed along the page height, drifting and spinning
-    const total = pageWorld();
-    for (const m of shapes) {
-      const { u, x, z, phase, spin } = m.userData;
-      m.position.set(x + Math.cos(t * 0.4 + phase) * 0.3, 3 - u * total + Math.sin(t * 0.6 + phase) * 0.35, z);
-      m.rotation.x = t * spin + phase;
-      m.rotation.y = t * spin * 0.7;
-    }
     renderer.render(scene, camera);
   });
 }
