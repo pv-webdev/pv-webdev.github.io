@@ -59,8 +59,9 @@ function start(host) {
   });
 
   const resize = () => {
-    renderer.setSize(innerWidth, innerHeight, false);
-    camera.aspect = innerWidth / innerHeight;
+    const w = canvas.clientWidth, h = canvas.clientHeight; // not innerWidth: that includes the scrollbar, and the pointer would miss by its width
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
     camera.updateProjectionMatrix();
   };
   addEventListener("resize", resize);
@@ -73,7 +74,7 @@ function start(host) {
   // a DOM box -> centre and width on the z=0 plane, seen from the current camera
   const ray = new THREE.Vector3();
   const onPlane = (x, y) => {
-    ray.set((x / innerWidth) * 2 - 1, -(y / innerHeight) * 2 + 1, 0.5).unproject(camera).sub(camera.position).normalize();
+    ray.set((x / canvas.clientWidth) * 2 - 1, -(y / canvas.clientHeight) * 2 + 1, 0.5).unproject(camera).sub(camera.position).normalize();
     return camera.position.clone().addScaledVector(ray, -camera.position.z / ray.z);
   };
 
@@ -120,7 +121,7 @@ function start(host) {
   const picker = new THREE.Raycaster(), pickNdc = new THREE.Vector2(9, 9);
   const faces = panels.map(g => g.children[1]);
   const panelAt = (x, y) => {
-    pickNdc.set((x / innerWidth) * 2 - 1, -(y / innerHeight) * 2 + 1);
+    pickNdc.set((x / canvas.clientWidth) * 2 - 1, -(y / canvas.clientHeight) * 2 + 1);
     picker.setFromCamera(pickNdc, camera);
     const hit = picker.intersectObjects(faces, false)[0];
     return hit ? faces.indexOf(hit.object) : -1;
