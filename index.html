@@ -153,7 +153,7 @@ section { padding-block: 112px; }
 /* projects: each one takes the whole screen in its own colours while its real page scrolls inside the frame */
 .show { padding-bottom: 0; position: relative; background: var(--bg); } /* opaque: the hero's 3D stays behind it */
 .scene { color: #fbfaf7; }
-.s1 { background: linear-gradient(180deg, #3d0710, #240409); } .s2 { background: linear-gradient(180deg, #083c40, #04201f); } .s3 { background: linear-gradient(180deg, #1c1763, #0d0b36); }
+.s1 { background: linear-gradient(180deg, #3d0710, #240409); } .s2 { background: linear-gradient(180deg, #083c40, #04201f); } .s3 { background: linear-gradient(180deg, #1c1763, #0d0b36); } .s4 { background: linear-gradient(180deg, #3a3b40, #18191c); }
 .pin { display: grid; gap: 32px 64px; }
 .frame { display: block; overflow: hidden; border: 1px solid rgb(255 255 255 / .14); border-radius: 18px; background: rgb(0 0 0 / .3); box-shadow: 0 50px 90px -40px rgb(0 0 0 / .8); }
 .frame img { width: 100%; will-change: transform; }
@@ -172,10 +172,10 @@ section { padding-block: 112px; }
   .frame { height: 100%; }
   .s1 .pin { grid-template-columns: minmax(0, .62fr) minmax(0, 1fr); padding-right: 0; }
   .s1 .proj-body { order: -1; } .s1 .frame { border-radius: 18px 0 0 18px; border-right: 0; }
-  .s2 .pin { grid-template-rows: minmax(0, 1fr) auto; }
-  .s2 .proj-body { display: grid; grid-template-columns: 1fr 1.2fr .9fr auto; gap: 8px 40px; align-items: start; }
-  .s2 .metric { display: flex; gap: 16px; align-items: center; } .s2 .metric span { margin: 0; }
-  .s2 .proj-body h3 { grid-row: 1; font-size: clamp(28px, 2.6vw, 42px); } .s2 .links { grid-column: 4; grid-row: 1; margin: 0; flex-direction: column; } .s2 .tech { display: none; }
+  :is(.s2, .s4) .pin { grid-template-rows: minmax(0, 1fr) auto; }
+  :is(.s2, .s4) .proj-body { display: grid; grid-template-columns: 1fr 1.2fr .9fr auto; gap: 8px 40px; align-items: start; }
+  :is(.s2, .s4) .metric { display: flex; gap: 16px; align-items: center; } :is(.s2, .s4) .metric span { margin: 0; }
+  :is(.s2, .s4) .proj-body h3 { grid-row: 1; font-size: clamp(28px, 2.6vw, 42px); } :is(.s2, .s4) .links { grid-column: 4; grid-row: 1; margin: 0; flex-direction: column; } :is(.s2, .s4) .tech { display: none; }
   .s3 .pin { grid-template-columns: minmax(0, 1fr) minmax(0, .62fr); padding-left: 0; }
   .s3 .frame { border-radius: 0 18px 18px 0; border-left: 0; }
 }
@@ -337,7 +337,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
   <section class="show" id="projekty" aria-labelledby="proj-title">
     <div class="wrap sec-head reveal">
       <h2 id="proj-title" data-i18n="proj.title">Projekty, które działają</h2>
-      <p data-i18n="proj.sub">Każdy można otworzyć i przeklikać. Kod jest na GitHubie, razem z testami.</p>
+      <p data-i18n="proj.sub">Każdy można otworzyć i przeklikać. Kod pierwszych trzech jest na GitHubie, razem z testami.</p>
     </div>
     <article class="scene s1">
       <div class="pin">
@@ -380,6 +380,20 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
           <div class="links">
             <a class="btn btn-accent btn-sm" href="monitor-cen/" data-href="demo:monitor-cen"><span data-i18n="demo">Zobacz demo</span><i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
             <a class="btn btn-line btn-sm" href="https://github.com/pv-webdev/monitor-cen" data-href="code:monitor-cen"><i class="ph ph-github-logo" aria-hidden="true"></i><span data-i18n="code">Kod</span></a>
+          </div>
+        </div>
+      </div>
+    </article>
+    <article class="scene s4">
+      <div class="pin">
+        <a class="frame" href="x6m-3d/" data-href="demo:x6m-3d" tabindex="-1" aria-hidden="true"><img src="img/x6m-3d-tall.webp" srcset="img/x6m-3d-tall-s.webp 640w, img/x6m-3d-tall.webp 1200w" sizes="(max-width: 1060px) 94vw, 900px" data-i18n-attr="alt:p4.alt" alt="Czarne BMW X6 M rozłożone na części w 3D" width="1200" height="3750" loading="lazy"></a>
+        <div class="proj-body">
+          <h3 data-i18n="p4.title">BMW X6 M w 3D</h3>
+          <p data-i18n="p4.desc">Auto rozkłada się na części podczas przewijania. Każdą można kliknąć i obejrzeć z bliska. Projekt własny, bez związku z BMW.</p>
+          <div class="metric"><strong>1321</strong><span data-i18n="p4.metric">części w modelu, każda podpisana</span></div>
+          <p class="tech">JavaScript, Three.js, WebGL, GLSL</p>
+          <div class="links">
+            <a class="btn btn-accent btn-sm" href="x6m-3d/" data-href="demo:x6m-3d"><span data-i18n="demo">Zobacz demo</span><i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
           </div>
         </div>
       </div>
